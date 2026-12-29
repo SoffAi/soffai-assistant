@@ -18,6 +18,30 @@
       "categoria": "tv",
       "nombre": "Android TV / Google TV",
       "ruta": "drivers/tv/android-google-tv"
+    },
+    {
+      "id": "sony-bravia",
+      "categoria": "tv",
+      "nombre": "Sony Bravia Smart TV",
+      "ruta": "drivers/tv/sony-bravia"
+    },
+    {
+      "id": "roku-tv",
+      "categoria": "tv",
+      "nombre": "Roku TV / Roku Stick",
+      "ruta": "drivers/tv/roku-tv"
+    },
+    {
+      "id": "hisense-vidaa",
+      "categoria": "tv",
+      "nombre": "Hisense / Toshiba Smart TV (VIDAA OS)",
+      "ruta": "drivers/tv/hisense-vidaa"
+    },
+    {
+      "id": "philips-jointspace",
+      "categoria": "tv",
+      "nombre": "Philips Smart TV (Saphi / Titan OS)",
+      "ruta": "drivers/tv/philips-jointspace"
     }
   ]
 }
