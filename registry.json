@@ -79,9 +79,49 @@
       "nombre": "Aire Acondicionado LG (ThinQ / Dual Inverter)",
       "marcas": ["LG"],
       "ruta": "drivers/clima/lg-thinq-ac"
+    },
+    {
+      "id": "lg-thinq-washer",
+      "categoria": "lavado",
+      "nombre": "Lavadora / Lavasecarropas LG (ThinQ)",
+      "marcas": ["LG"],
+      "ruta": "drivers/lavado/lg-thinq-washer"
+    },
+    {
+      "id": "tuya-washer",
+      "categoria": "lavado",
+      "nombre": "Lavadora Wi-Fi (Tuya / Smart Life)",
+      "marcas": ["Tuya", "Smart Life", "Fensa", "Sindelen", "Thomas", "Genérico Wi-Fi"],
+      "ruta": "drivers/lavado/tuya-washer"
+    },
+    {
+      "id": "homeconnect-washer",
+      "categoria": "lavado",
+      "nombre": "Lavadora Bosch / Siemens / Balay (Home Connect)",
+      "marcas": ["Bosch", "Siemens", "Balay", "Neff", "Gaggenau"],
+      "ruta": "drivers/lavado/homeconnect-washer"
+    },
+    {
+      "id": "smartthings-washer",
+      "categoria": "lavado",
+      "nombre": "Lavadora Samsung (SmartThings)",
+      "marcas": ["Samsung"],
+      "ruta": "drivers/lavado/smartthings-washer"
+    },
+    {
+      "id": "hon-washer",
+      "categoria": "lavado",
+      "nombre": "Lavadora Haier / Candy / Hoover (hOn)",
+      "marcas": ["Haier", "Candy", "Hoover"],
+      "ruta": "drivers/lavado/hon-washer"
+    },
+    {
+      "id": "whirlpool-washer",
+      "categoria": "lavado",
+      "nombre": "Lavadora Whirlpool / Maytag / KitchenAid",
+      "marcas": ["Whirlpool", "Maytag", "KitchenAid"],
+      "ruta": "drivers/lavado/whirlpool-washer"
     }
-
-
 
   ]
 }
