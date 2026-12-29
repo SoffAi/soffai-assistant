@@ -1,0 +1,40 @@
+{
+  "digitos": {
+    "0": "0",
+    "1": "1",
+    "2": "2",
+    "3": "3",
+    "4": "4",
+    "5": "5",
+    "6": "6",
+    "7": "7",
+    "8": "8",
+    "9": "9",
+    ".": "DASH",
+    "-": "DASH",
+    "confirmar": "ENTER"
+  },
+  "acciones": {
+    "encender": { "tipo": "wol" },
+    "apagar": { "tipo": "uri", "destino": "ssap://system/turnOff" },
+    "subir_volumen": { "tipo": "uri", "destino": "ssap://audio/volumeUp" },
+    "bajar_volumen": { "tipo": "uri", "destino": "ssap://audio/volumeDown" },
+    "silenciar": { "tipo": "uri", "destino": "ssap://audio/setMute", "payload": { "mute": true } },
+    "subir_canal": { "tipo": "boton", "tecla": "CHANNELUP" },
+    "bajar_canal": { "tipo": "boton", "tecla": "CHANNELDOWN" },
+    "inicio": { "tipo": "boton", "tecla": "HOME" },
+    "volver": { "tipo": "boton", "tecla": "BACK" },
+    "arriba": { "tipo": "boton", "tecla": "UP" },
+    "abajo": { "tipo": "boton", "tecla": "DOWN" },
+    "izquierda": { "tipo": "boton", "tecla": "LEFT" },
+    "derecha": { "tipo": "boton", "tecla": "RIGHT" },
+    "enter": { "tipo": "boton", "tecla": "ENTER" },
+    "fuente": { "tipo": "boton", "tecla": "LIST" },
+    "hdmi_1": { "tipo": "uri", "destino": "ssap://system.launcher/launch", "payload": { "id": "com.webos.app.hdmi1" } },
+    "hdmi_2": { "tipo": "uri", "destino": "ssap://system.launcher/launch", "payload": { "id": "com.webos.app.hdmi2" } },
+    "hdmi_3": { "tipo": "uri", "destino": "ssap://system.launcher/launch", "payload": { "id": "com.webos.app.hdmi3" } },
+    "reproducir_pausar": { "tipo": "boton", "tecla": "PLAY" },
+    "adelantar": { "tipo": "boton", "tecla": "FASTFORWARD" },
+    "retroceder": { "tipo": "boton", "tecla": "REWIND" }
+  }
+}

@@ -17,6 +17,7 @@
       "id": "android-google-tv",
       "categoria": "tv",
       "nombre": "Android TV / Google TV",
+      "marcas": ["TCL", "Onn", "Xiaomi", "Hisense", "Philips", "Caixun", "Chromecast"],
       "ruta": "drivers/tv/android-google-tv"
     },
     {
@@ -29,6 +30,7 @@
       "id": "roku-tv",
       "categoria": "tv",
       "nombre": "Roku TV / Roku Stick",
+      "marcas": ["AOC", "JVC", "Caixun", "TCL", "Onn", "Roku"],
       "ruta": "drivers/tv/roku-tv"
     },
     {

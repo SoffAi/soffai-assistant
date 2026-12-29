@@ -1,0 +1,41 @@
+{
+  "digitos": {
+    "0": "0",
+    "1": "1",
+    "2": "2",
+    "3": "3",
+    "4": "4",
+    "5": "5",
+    "6": "6",
+    "7": "7",
+    "8": "8",
+    "9": "9",
+    ".": "MINUS",
+    "-": "MINUS",
+    "confirmar": "DPAD_CENTER"
+  },
+  "acciones": {
+    "encender": "POWER",
+    "apagar": "POWER",
+    "subir_volumen": "VOLUME_UP",
+    "bajar_volumen": "VOLUME_DOWN",
+    "silenciar": "VOLUME_MUTE",
+    "subir_canal": "CHANNEL_UP",
+    "bajar_canal": "CHANNEL_DOWN",
+    "inicio": "HOME",
+    "volver": "BACK",
+    "arriba": "DPAD_UP",
+    "abajo": "DPAD_DOWN",
+    "izquierda": "DPAD_LEFT",
+    "derecha": "DPAD_RIGHT",
+    "enter": "DPAD_CENTER",
+    "fuente": "TV_INPUT",
+    "hdmi_1": "TV_INPUT_HDMI_1",
+    "hdmi_2": "TV_INPUT_HDMI_2",
+    "hdmi_3": "TV_INPUT_HDMI_3",
+    "reproducir_pausar": "MEDIA_PLAY_PAUSE",
+    "adelantar": "MEDIA_FAST_FORWARD",
+    "retroceder": "MEDIA_REWIND"
+  }
+}
+

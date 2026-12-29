@@ -1,0 +1,40 @@
+{
+  "digitos": {
+    "0": "KEY_0",
+    "1": "KEY_1",
+    "2": "KEY_2",
+    "3": "KEY_3",
+    "4": "KEY_4",
+    "5": "KEY_5",
+    "6": "KEY_6",
+    "7": "KEY_7",
+    "8": "KEY_8",
+    "9": "KEY_9",
+    ".": "KEY_MINUS",
+    "-": "KEY_MINUS",
+    "confirmar": "KEY_ENTER"
+  },
+  "acciones": {
+    "encender": { "protocolo": "wol" },
+    "apagar": { "protocolo": "wss", "tecla": "KEY_POWER" },
+    "subir_volumen": { "protocolo": "wss", "tecla": "KEY_VOLUP" },
+    "bajar_volumen": { "protocolo": "wss", "tecla": "KEY_VOLDOWN" },
+    "silenciar": { "protocolo": "wss", "tecla": "KEY_MUTE" },
+    "subir_canal": { "protocolo": "wss", "tecla": "KEY_CHUP" },
+    "bajar_canal": { "protocolo": "wss", "tecla": "KEY_CHDOWN" },
+    "inicio": { "protocolo": "wss", "tecla": "KEY_HOME" },
+    "volver": { "protocolo": "wss", "tecla": "KEY_RETURN" },
+    "arriba": { "protocolo": "wss", "tecla": "KEY_UP" },
+    "abajo": { "protocolo": "wss", "tecla": "KEY_DOWN" },
+    "izquierda": { "protocolo": "wss", "tecla": "KEY_LEFT" },
+    "derecha": { "protocolo": "wss", "tecla": "KEY_RIGHT" },
+    "enter": { "protocolo": "wss", "tecla": "KEY_ENTER" },
+    "fuente": { "protocolo": "wss", "tecla": "KEY_SOURCE" },
+    "hdmi_1": { "protocolo": "wss", "tecla": "KEY_HDMI1" },
+    "hdmi_2": { "protocolo": "wss", "tecla": "KEY_HDMI2" },
+    "hdmi_3": { "protocolo": "wss", "tecla": "KEY_HDMI3" },
+    "reproducir_pausar": { "protocolo": "wss", "tecla": "KEY_PLAY_BACK" },
+    "adelantar": { "protocolo": "wss", "tecla": "KEY_FF" },
+    "retroceder": { "protocolo": "wss", "tecla": "KEY_REWIND" }
+  }
+}

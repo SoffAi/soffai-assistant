@@ -1,0 +1,37 @@
+{
+  "digitos": {
+    "0": "Digit0",
+    "1": "Digit1",
+    "2": "Digit2",
+    "3": "Digit3",
+    "4": "Digit4",
+    "5": "Digit5",
+    "6": "Digit6",
+    "7": "Digit7",
+    "8": "Digit8",
+    "9": "Digit9",
+    ".": "Dot",
+    "-": "Dot",
+    "confirmar": "Confirm"
+  },
+  "acciones": {
+    "encender": { "tipo": "wol" },
+    "apagar": { "tipo": "tecla", "valor": "Standby" },
+    "subir_volumen": { "tipo": "tecla", "valor": "VolumeUp" },
+    "bajar_volumen": { "tipo": "tecla", "valor": "VolumeDown" },
+    "silenciar": { "tipo": "tecla", "valor": "Mute" },
+    "subir_canal": { "tipo": "tecla", "valor": "ChannelStepUp" },
+    "bajar_canal": { "tipo": "tecla", "valor": "ChannelStepDown" },
+    "inicio": { "tipo": "tecla", "valor": "Home" },
+    "volver": { "tipo": "tecla", "valor": "Back" },
+    "arriba": { "tipo": "tecla", "valor": "CursorUp" },
+    "abajo": { "tipo": "tecla", "valor": "CursorDown" },
+    "izquierda": { "tipo": "tecla", "valor": "CursorLeft" },
+    "derecha": { "tipo": "tecla", "valor": "CursorRight" },
+    "enter": { "tipo": "tecla", "valor": "Confirm" },
+    "fuente": { "tipo": "tecla", "valor": "Source" },
+    "reproducir_pausar": { "tipo": "tecla", "valor": "PlayPause" },
+    "adelantar": { "tipo": "tecla", "valor": "FastForward" },
+    "retroceder": { "tipo": "tecla", "valor": "Rewind" }
+  }
+}

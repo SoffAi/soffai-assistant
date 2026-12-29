@@ -1,0 +1,35 @@
+{
+  "id": "lg-webos",
+  "nombre": "LG Smart TV (webOS)",
+  "marcas": ["LG"],
+  "version": "1.1.0",
+  "vinculacion": {
+    "metodo": "confirmar_en_pantalla",
+    "campos_requeridos": ["ip", "mac"],
+    "instruccion": "Enciende tu TV LG y acepta la solicitud de conexión que aparecerá en pantalla."
+  },
+  "capacidades": [
+    "encender",
+    "apagar",
+    "subir_volumen",
+    "bajar_volumen",
+    "silenciar",
+    "subir_canal",
+    "bajar_canal",
+    "canal",
+    "inicio",
+    "volver",
+    "arriba",
+    "abajo",
+    "izquierda",
+    "derecha",
+    "enter",
+    "fuente",
+    "hdmi_1",
+    "hdmi_2",
+    "hdmi_3",
+    "reproducir_pausar",
+    "adelantar",
+    "retroceder"
+  ]
+}
