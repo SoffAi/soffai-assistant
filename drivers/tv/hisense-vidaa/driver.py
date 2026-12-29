@@ -36,7 +36,7 @@ class Driver:
             credenciales["usuario"],
             credenciales["clave"]
         )
-        topic = "/remoteapp/tv/remote_service/MiDomotica/actions/sendkey"
+        topic = "/remoteapp/tv/remote_service/SoffAi/actions/sendkey"
 
         try:
             if accion == "canal" and valor is not None:

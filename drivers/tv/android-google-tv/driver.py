@@ -16,7 +16,7 @@ class Driver:
         cert_file.close()
         key_file.close()
 
-        remote = AndroidTVRemote("MiDomotica", cert_file.name, key_file.name, ip)
+        remote = AndroidTVRemote("SoffAi", cert_file.name, key_file.name, ip)
         await remote.async_generate_cert_if_missing()
         await remote.async_start_pairing()
         return {"remote": remote, "cert_path": cert_file.name, "key_path": key_file.name}
@@ -46,7 +46,7 @@ class Driver:
             key_path = kf.name
 
         try:
-            remote = AndroidTVRemote("MiDomotica", cert_path, key_path, credenciales["ip"])
+            remote = AndroidTVRemote("SoffAi", cert_path, key_path, credenciales["ip"])
             await remote.async_connect()
 
             if accion == "canal" and valor is not None:
