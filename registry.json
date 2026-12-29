@@ -12,6 +12,12 @@
       "categoria": "tv",
       "nombre": "LG Smart TV (webOS)",
       "ruta": "drivers/tv/lg-webos"
+    },
+    {
+      "id": "android-google-tv",
+      "categoria": "tv",
+      "nombre": "Android TV / Google TV",
+      "ruta": "drivers/tv/android-google-tv"
     }
   ]
 }
