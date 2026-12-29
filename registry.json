@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0",
+  "drivers": [
+    {
+      "id": "samsung-tizen",
+      "categoria": "tv",
+      "nombre": "Samsung Smart TV (Tizen)",
+      "ruta": "drivers/tv/samsung-tizen"
+    },
+    {
+      "id": "lg-webos",
+      "categoria": "tv",
+      "nombre": "LG Smart TV (webOS)",
+      "ruta": "drivers/tv/lg-webos"
+    }
+  ]
+}
