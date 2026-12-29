@@ -1,0 +1,40 @@
+{
+  "digitos": {
+    "0": "KEY_0",
+    "1": "KEY_1",
+    "2": "KEY_2",
+    "3": "KEY_3",
+    "4": "KEY_4",
+    "5": "KEY_5",
+    "6": "KEY_6",
+    "7": "KEY_7",
+    "8": "KEY_8",
+    "9": "KEY_9",
+    ".": "KEY_CHANNELDOT",
+    "-": "KEY_CHANNELDOT",
+    "confirmar": "KEY_OK"
+  },
+  "acciones": {
+    "encender": { "tipo": "wol" },
+    "apagar": { "tipo": "mqtt", "tecla": "KEY_POWER" },
+    "subir_volumen": { "tipo": "mqtt", "tecla": "KEY_VOLUMEUP" },
+    "bajar_volumen": { "tipo": "mqtt", "tecla": "KEY_VOLUMEDOWN" },
+    "silenciar": { "tipo": "mqtt", "tecla": "KEY_MUTE" },
+    "subir_canal": { "tipo": "mqtt", "tecla": "KEY_CHANNELUP" },
+    "bajar_canal": { "tipo": "mqtt", "tecla": "KEY_CHANNELDOWN" },
+    "inicio": { "tipo": "mqtt", "tecla": "KEY_HOME" },
+    "volver": { "tipo": "mqtt", "tecla": "KEY_RETURNS" },
+    "arriba": { "tipo": "mqtt", "tecla": "KEY_UP" },
+    "abajo": { "tipo": "mqtt", "tecla": "KEY_DOWN" },
+    "izquierda": { "tipo": "mqtt", "tecla": "KEY_LEFT" },
+    "derecha": { "tipo": "mqtt", "tecla": "KEY_RIGHT" },
+    "enter": { "tipo": "mqtt", "tecla": "KEY_OK" },
+    "fuente": { "tipo": "mqtt", "tecla": "KEY_SOURCE" },
+    "hdmi_1": { "tipo": "mqtt", "tecla": "KEY_HDMI1" },
+    "hdmi_2": { "tipo": "mqtt", "tecla": "KEY_HDMI2" },
+    "hdmi_3": { "tipo": "mqtt", "tecla": "KEY_HDMI3" },
+    "reproducir_pausar": { "tipo": "mqtt", "tecla": "KEY_PLAY" },
+    "adelantar": { "tipo": "mqtt", "tecla": "KEY_FORWARDS" },
+    "retroceder": { "tipo": "mqtt", "tecla": "KEY_BACK" }
+  }
+}

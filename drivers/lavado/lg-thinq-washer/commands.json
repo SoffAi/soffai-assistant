@@ -1,0 +1,14 @@
+{
+  "acciones": {
+    "encender": { "comando": "Operation", "ctrlKey": "basicCtrl", "dataKey": "washerDryer.state", "dataValue": "POWER_ON" },
+    "apagar": { "comando": "Operation", "ctrlKey": "basicCtrl", "dataKey": "washerDryer.state", "dataValue": "POWER_OFF" },
+    "iniciar": { "comando": "Operation", "ctrlKey": "basicCtrl", "dataKey": "washerDryer.state", "dataValue": "START" },
+    "pausar": { "comando": "Operation", "ctrlKey": "basicCtrl", "dataKey": "washerDryer.state", "dataValue": "PAUSE" },
+    "detener": { "comando": "Operation", "ctrlKey": "basicCtrl", "dataKey": "washerDryer.state", "dataValue": "POWER_OFF" },
+    "ciclo_algodon": { "comando": "Set", "ctrlKey": "basicCtrl", "dataKey": "washerDryer.course", "dataValue": "COTTON" },
+    "ciclo_sintetico": { "comando": "Set", "ctrlKey": "basicCtrl", "dataKey": "washerDryer.course", "dataValue": "EASY_CARE" },
+    "ciclo_rapido": { "comando": "Set", "ctrlKey": "basicCtrl", "dataKey": "washerDryer.course", "dataValue": "SPEED_14" },
+    "ciclo_delicado": { "comando": "Set", "ctrlKey": "basicCtrl", "dataKey": "washerDryer.course", "dataValue": "DELICATE" },
+    "ciclo_centrifugado": { "comando": "Set", "ctrlKey": "basicCtrl", "dataKey": "washerDryer.course", "dataValue": "RINSE_SPIN" }
+  }
+}

@@ -5,123 +5,240 @@
       "id": "samsung-tizen",
       "categoria": "tv",
       "nombre": "Samsung Smart TV (Tizen)",
-      "ruta": "drivers/tv/samsung-tizen"
+      "ruta": "drivers/tv/samsung-tizen",
+      "version": "1.1.0",
+      "marcas": [
+        "Samsung"
+      ],
+      "detectar": [
+        "SmartThings"
+      ]
     },
     {
       "id": "lg-webos",
       "categoria": "tv",
       "nombre": "LG Smart TV (webOS)",
-      "ruta": "drivers/tv/lg-webos"
+      "ruta": "drivers/tv/lg-webos",
+      "version": "1.1.0",
+      "marcas": [
+        "LG"
+      ]
     },
     {
       "id": "android-google-tv",
       "categoria": "tv",
       "nombre": "Android TV / Google TV",
-      "marcas": ["TCL", "Onn", "Xiaomi", "Hisense", "Philips", "Caixun", "Chromecast"],
-      "ruta": "drivers/tv/android-google-tv"
+      "marcas": [
+        "TCL",
+        "Onn",
+        "Xiaomi",
+        "Hisense",
+        "Philips",
+        "Caixun",
+        "Chromecast",
+        "JVC"
+      ],
+      "ruta": "drivers/tv/android-google-tv",
+      "version": "1.1.0",
+      "detectar": [
+        "Android TV Remote"
+      ]
     },
     {
       "id": "sony-bravia",
       "categoria": "tv",
       "nombre": "Sony Bravia Smart TV",
-      "ruta": "drivers/tv/sony-bravia"
+      "ruta": "drivers/tv/sony-bravia",
+      "version": "1.1.0",
+      "marcas": [
+        "Sony"
+      ]
     },
     {
       "id": "roku-tv",
       "categoria": "tv",
       "nombre": "Roku TV / Roku Stick",
-      "marcas": ["AOC", "JVC", "Caixun", "TCL", "Onn", "Roku"],
-      "ruta": "drivers/tv/roku-tv"
+      "marcas": [
+        "AOC",
+        "JVC",
+        "Caixun",
+        "TCL",
+        "Onn",
+        "Roku"
+      ],
+      "ruta": "drivers/tv/roku-tv",
+      "version": "1.1.0",
+      "detectar": [
+        "Roku ECP"
+      ]
     },
     {
       "id": "hisense-vidaa",
       "categoria": "tv",
       "nombre": "Hisense / Toshiba Smart TV (VIDAA OS)",
-      "ruta": "drivers/tv/hisense-vidaa"
+      "ruta": "drivers/tv/hisense-vidaa",
+      "version": "1.1.0",
+      "marcas": [
+        "Hisense",
+        "Toshiba",
+        "Noblex",
+        "BGH"
+      ]
     },
     {
       "id": "philips-jointspace",
       "categoria": "tv",
       "nombre": "Philips Smart TV (Saphi / Titan OS)",
-      "ruta": "drivers/tv/philips-jointspace"
+      "ruta": "drivers/tv/philips-jointspace",
+      "version": "1.1.0",
+      "marcas": [
+        "Philips"
+      ]
     },
     {
       "id": "midea-ac",
       "categoria": "clima",
       "nombre": "Aire Acondicionado Midea / OEM",
-      "marcas": ["Midea", "Kendal", "Anwo", "Carrier", "Nex", "Splendid", "Khone", "Wurden"],
-      "ruta": "drivers/clima/midea-ac"
+      "marcas": [
+        "Midea",
+        "Kendal",
+        "Anwo",
+        "Carrier",
+        "Nex",
+        "Splendid",
+        "Khone",
+        "Wurden"
+      ],
+      "ruta": "drivers/clima/midea-ac",
+      "version": "1.0.0"
     },
     {
       "id": "gree-ac",
       "categoria": "clima",
       "nombre": "Aire Acondicionado Gree / Clark / Toyotomi",
-      "marcas": ["Gree", "Clark", "Toyotomi", "Lennox", "Daitsu"],
-      "ruta": "drivers/clima/gree-ac"
+      "marcas": [
+        "Gree",
+        "Clark",
+        "Toyotomi",
+        "Lennox",
+        "Daitsu"
+      ],
+      "ruta": "drivers/clima/gree-ac",
+      "version": "1.0.0",
+      "detectar": [
+        "Gree"
+      ]
     },
     {
       "id": "tuya-ac",
       "categoria": "clima",
       "nombre": "Aire Acondicionado Tuya / Smart Life",
-      "marcas": ["Tuya", "Smart Life", "Genérico Wi-Fi"],
-      "ruta": "drivers/clima/tuya-ac"
+      "marcas": [
+        "Tuya",
+        "Smart Life",
+        "Genérico Wi-Fi"
+      ],
+      "ruta": "drivers/clima/tuya-ac",
+      "version": "1.0.0",
+      "detectar": [
+        "Tuya"
+      ]
     },
     {
       "id": "smartthings-ac",
       "categoria": "clima",
       "nombre": "Aire Acondicionado Samsung (SmartThings / WindFree)",
-      "marcas": ["Samsung"],
-      "ruta": "drivers/clima/smartthings-ac"
+      "marcas": [
+        "Samsung"
+      ],
+      "ruta": "drivers/clima/smartthings-ac",
+      "version": "1.0.0"
     },
     {
       "id": "lg-thinq-ac",
       "categoria": "clima",
       "nombre": "Aire Acondicionado LG (ThinQ / Dual Inverter)",
-      "marcas": ["LG"],
-      "ruta": "drivers/clima/lg-thinq-ac"
+      "marcas": [
+        "LG"
+      ],
+      "ruta": "drivers/clima/lg-thinq-ac",
+      "version": "1.0.0"
     },
     {
       "id": "lg-thinq-washer",
       "categoria": "lavado",
       "nombre": "Lavadora / Lavasecarropas LG (ThinQ)",
-      "marcas": ["LG"],
-      "ruta": "drivers/lavado/lg-thinq-washer"
+      "marcas": [
+        "LG"
+      ],
+      "ruta": "drivers/lavado/lg-thinq-washer",
+      "version": "1.0.0"
     },
     {
       "id": "tuya-washer",
       "categoria": "lavado",
       "nombre": "Lavadora Wi-Fi (Tuya / Smart Life)",
-      "marcas": ["Tuya", "Smart Life", "Fensa", "Sindelen", "Thomas", "Genérico Wi-Fi"],
-      "ruta": "drivers/lavado/tuya-washer"
+      "marcas": [
+        "Tuya",
+        "Smart Life",
+        "Fensa",
+        "Sindelen",
+        "Thomas",
+        "Genérico Wi-Fi"
+      ],
+      "ruta": "drivers/lavado/tuya-washer",
+      "version": "1.0.0",
+      "detectar": [
+        "Tuya"
+      ]
     },
     {
       "id": "homeconnect-washer",
       "categoria": "lavado",
       "nombre": "Lavadora Bosch / Siemens / Balay (Home Connect)",
-      "marcas": ["Bosch", "Siemens", "Balay", "Neff", "Gaggenau"],
-      "ruta": "drivers/lavado/homeconnect-washer"
+      "marcas": [
+        "Bosch",
+        "Siemens",
+        "Balay",
+        "Neff",
+        "Gaggenau"
+      ],
+      "ruta": "drivers/lavado/homeconnect-washer",
+      "version": "1.0.0"
     },
     {
       "id": "smartthings-washer",
       "categoria": "lavado",
       "nombre": "Lavadora Samsung (SmartThings)",
-      "marcas": ["Samsung"],
-      "ruta": "drivers/lavado/smartthings-washer"
+      "marcas": [
+        "Samsung"
+      ],
+      "ruta": "drivers/lavado/smartthings-washer",
+      "version": "1.0.0"
     },
     {
       "id": "hon-washer",
       "categoria": "lavado",
       "nombre": "Lavadora Haier / Candy / Hoover (hOn)",
-      "marcas": ["Haier", "Candy", "Hoover"],
-      "ruta": "drivers/lavado/hon-washer"
+      "marcas": [
+        "Haier",
+        "Candy",
+        "Hoover"
+      ],
+      "ruta": "drivers/lavado/hon-washer",
+      "version": "1.0.0"
     },
     {
       "id": "whirlpool-washer",
       "categoria": "lavado",
       "nombre": "Lavadora Whirlpool / Maytag / KitchenAid",
-      "marcas": ["Whirlpool", "Maytag", "KitchenAid"],
-      "ruta": "drivers/lavado/whirlpool-washer"
+      "marcas": [
+        "Whirlpool",
+        "Maytag",
+        "KitchenAid"
+      ],
+      "ruta": "drivers/lavado/whirlpool-washer",
+      "version": "1.0.0"
     }
-
   ]
 }

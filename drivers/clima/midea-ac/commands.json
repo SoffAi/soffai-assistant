@@ -1,0 +1,18 @@
+{
+  "rango_temperatura": { "min": 16, "max": 30, "paso": 1 },
+  "acciones": {
+    "encender": { "propiedad": "power_state", "valor": true },
+    "apagar": { "propiedad": "power_state", "valor": false },
+    "modo_auto": { "propiedad": "operational_mode", "valor": 1 },
+    "modo_frio": { "propiedad": "operational_mode", "valor": 2 },
+    "modo_seco": { "propiedad": "operational_mode", "valor": 3 },
+    "modo_calor": { "propiedad": "operational_mode", "valor": 4 },
+    "modo_ventilador": { "propiedad": "operational_mode", "valor": 5 },
+    "ventilador_auto": { "propiedad": "fan_speed", "valor": 102 },
+    "ventilador_bajo": { "propiedad": "fan_speed", "valor": 40 },
+    "ventilador_medio": { "propiedad": "fan_speed", "valor": 60 },
+    "ventilador_alto": { "propiedad": "fan_speed", "valor": 80 },
+    "oscilar_encender": { "propiedad": "swing_mode", "valor": 12 },
+    "oscilar_apagar": { "propiedad": "swing_mode", "valor": 0 }
+  }
+}

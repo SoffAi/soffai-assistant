@@ -1,0 +1,18 @@
+{
+  "rango_temperatura": { "min": 16, "max": 30, "paso": 1 },
+  "acciones": {
+    "encender": { "comando": "Set", "ctrlKey": "basicCtrl", "dataKey": "airState.operation", "dataValue": 1 },
+    "apagar": { "comando": "Set", "ctrlKey": "basicCtrl", "dataKey": "airState.operation", "dataValue": 0 },
+    "modo_frio": { "comando": "Set", "ctrlKey": "basicCtrl", "dataKey": "airState.opMode", "dataValue": 0 },
+    "modo_seco": { "comando": "Set", "ctrlKey": "basicCtrl", "dataKey": "airState.opMode", "dataValue": 1 },
+    "modo_ventilador": { "comando": "Set", "ctrlKey": "basicCtrl", "dataKey": "airState.opMode", "dataValue": 2 },
+    "modo_calor": { "comando": "Set", "ctrlKey": "basicCtrl", "dataKey": "airState.opMode", "dataValue": 4 },
+    "modo_auto": { "comando": "Set", "ctrlKey": "basicCtrl", "dataKey": "airState.opMode", "dataValue": 6 },
+    "ventilador_bajo": { "comando": "Set", "ctrlKey": "basicCtrl", "dataKey": "airState.windStrength", "dataValue": 2 },
+    "ventilador_medio": { "comando": "Set", "ctrlKey": "basicCtrl", "dataKey": "airState.windStrength", "dataValue": 4 },
+    "ventilador_alto": { "comando": "Set", "ctrlKey": "basicCtrl", "dataKey": "airState.windStrength", "dataValue": 6 },
+    "ventilador_auto": { "comando": "Set", "ctrlKey": "basicCtrl", "dataKey": "airState.windStrength", "dataValue": 8 },
+    "oscilar_encender": { "comando": "Set", "ctrlKey": "wDirCtrl", "dataKey": "airState.wDir.vStep", "dataValue": 100 },
+    "oscilar_apagar": { "comando": "Set", "ctrlKey": "wDirCtrl", "dataKey": "airState.wDir.vStep", "dataValue": 0 }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "acciones": {
+    "encender": { "capability": "switch", "command": "on", "arguments": [] },
+    "apagar": { "capability": "switch", "command": "off", "arguments": [] },
+    "iniciar": { "capability": "washerOperatingState", "command": "setMachineState", "arguments": ["run"] },
+    "pausar": { "capability": "washerOperatingState", "command": "setMachineState", "arguments": ["pause"] },
+    "detener": { "capability": "washerOperatingState", "command": "setMachineState", "arguments": ["stop"] },
+    "ciclo_algodon": { "capability": "samsungce.washerCycle", "command": "setWasherCycle", "arguments": ["Table_00_Course_1B"] },
+    "ciclo_sintetico": { "capability": "samsungce.washerCycle", "command": "setWasherCycle", "arguments": ["Table_00_Course_1D"] },
+    "ciclo_rapido": { "capability": "samsungce.washerCycle", "command": "setWasherCycle", "arguments": ["Table_00_Course_23"] },
+    "ciclo_delicado": { "capability": "samsungce.washerCycle", "command": "setWasherCycle", "arguments": ["Table_00_Course_20"] },
+    "ciclo_centrifugado": { "capability": "samsungce.washerCycle", "command": "setWasherCycle", "arguments": ["Table_00_Course_28"] }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "acciones": {
+    "encender": { "tipo": "setting", "key": "BSH.Common.Setting.PowerState", "value": "BSH.Common.EnumType.PowerState.On" },
+    "apagar": { "tipo": "setting", "key": "BSH.Common.Setting.PowerState", "value": "BSH.Common.EnumType.PowerState.Off" },
+    "iniciar": { "tipo": "command", "key": "BSH.Common.Command.StartProgram", "value": true },
+    "pausar": { "tipo": "command", "key": "BSH.Common.Command.PauseProgram", "value": true },
+    "detener": { "tipo": "command", "key": "BSH.Common.Command.StopProgram", "value": true },
+    "ciclo_algodon": { "tipo": "program", "key": "LaundryCare.Washer.Program.Cotton" },
+    "ciclo_sintetico": { "tipo": "program", "key": "LaundryCare.Washer.Program.EasyCare" },
+    "ciclo_rapido": { "tipo": "program", "key": "LaundryCare.Washer.Program.Super153045.Super1530" },
+    "ciclo_delicado": { "tipo": "program", "key": "LaundryCare.Washer.Program.DelicatesSilk" },
+    "ciclo_centrifugado": { "tipo": "program", "key": "LaundryCare.Washer.Program.Spin" }
+  }
+}

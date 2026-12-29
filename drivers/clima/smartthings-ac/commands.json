@@ -1,0 +1,18 @@
+{
+  "rango_temperatura": { "min": 16, "max": 30, "paso": 1 },
+  "acciones": {
+    "encender": { "capability": "switch", "command": "on", "arguments": [] },
+    "apagar": { "capability": "switch", "command": "off", "arguments": [] },
+    "modo_auto": { "capability": "airConditionerMode", "command": "setAirConditionerMode", "arguments": ["auto"] },
+    "modo_frio": { "capability": "airConditionerMode", "command": "setAirConditionerMode", "arguments": ["cool"] },
+    "modo_seco": { "capability": "airConditionerMode", "command": "setAirConditionerMode", "arguments": ["dry"] },
+    "modo_calor": { "capability": "airConditionerMode", "command": "setAirConditionerMode", "arguments": ["heat"] },
+    "modo_ventilador": { "capability": "airConditionerMode", "command": "setAirConditionerMode", "arguments": ["wind"] },
+    "ventilador_auto": { "capability": "airConditionerFanMode", "command": "setFanMode", "arguments": ["auto"] },
+    "ventilador_bajo": { "capability": "airConditionerFanMode", "command": "setFanMode", "arguments": ["low"] },
+    "ventilador_medio": { "capability": "airConditionerFanMode", "command": "setFanMode", "arguments": ["medium"] },
+    "ventilador_alto": { "capability": "airConditionerFanMode", "command": "setFanMode", "arguments": ["high"] },
+    "oscilar_encender": { "capability": "fanOscillationMode", "command": "setFanOscillationMode", "arguments": ["vertical"] },
+    "oscilar_apagar": { "capability": "fanOscillationMode", "command": "setFanOscillationMode", "arguments": ["fixed"] }
+  }
+}

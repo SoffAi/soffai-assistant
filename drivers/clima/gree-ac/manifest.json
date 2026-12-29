@@ -1,0 +1,29 @@
+{
+  "id": "gree-ac",
+  "nombre": "Aire Acondicionado Gree / Clark / Toyotomi",
+  "marcas": ["Gree", "Clark", "Toyotomi", "Lennox", "Daitsu"],
+  "version": "1.0.0",
+  "vinculacion": {
+    "metodo": "ip_y_mac",
+    "campos_requeridos": ["ip", "mac"],
+    "instruccion": "Conecta el aire acondicionado a tu red Wi-Fi e ingresa su IP y dirección MAC."
+  },
+  "capacidades": [
+    "encender",
+    "apagar",
+    "fijar_temperatura",
+    "subir_temperatura",
+    "bajar_temperatura",
+    "modo_auto",
+    "modo_frio",
+    "modo_calor",
+    "modo_seco",
+    "modo_ventilador",
+    "ventilador_auto",
+    "ventilador_bajo",
+    "ventilador_medio",
+    "ventilador_alto",
+    "oscilar_encender",
+    "oscilar_apagar"
+  ]
+}

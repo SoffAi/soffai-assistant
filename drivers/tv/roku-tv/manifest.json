@@ -2,7 +2,7 @@
   "id": "roku-tv",
   "nombre": "Roku TV / Roku Stick",
   "marcas": ["AOC", "JVC", "Caixun", "TCL", "Onn", "Roku"],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "vinculacion": {
     "metodo": "solo_ip",
     "campos_requeridos": ["ip"],
@@ -14,6 +14,9 @@
     "subir_volumen",
     "bajar_volumen",
     "silenciar",
+    "subir_canal",
+    "bajar_canal",
+    "canal",
     "inicio",
     "volver",
     "arriba",
@@ -21,8 +24,12 @@
     "izquierda",
     "derecha",
     "enter",
+    "fuente",
     "hdmi_1",
     "hdmi_2",
-    "hdmi_3"
+    "hdmi_3",
+    "reproducir_pausar",
+    "adelantar",
+    "retroceder"
   ]
 }

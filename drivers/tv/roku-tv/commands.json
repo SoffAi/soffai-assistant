@@ -1,0 +1,40 @@
+{
+  "digitos": {
+    "0": "Lit_0",
+    "1": "Lit_1",
+    "2": "Lit_2",
+    "3": "Lit_3",
+    "4": "Lit_4",
+    "5": "Lit_5",
+    "6": "Lit_6",
+    "7": "Lit_7",
+    "8": "Lit_8",
+    "9": "Lit_9",
+    ".": "Lit_.",
+    "-": "Lit_-",
+    "confirmar": "Select"
+  },
+  "acciones": {
+    "encender": "PowerOn",
+    "apagar": "PowerOff",
+    "subir_volumen": "VolumeUp",
+    "bajar_volumen": "VolumeDown",
+    "silenciar": "VolumeMute",
+    "subir_canal": "ChannelUp",
+    "bajar_canal": "ChannelDown",
+    "inicio": "Home",
+    "volver": "Back",
+    "arriba": "Up",
+    "abajo": "Down",
+    "izquierda": "Left",
+    "derecha": "Right",
+    "enter": "Select",
+    "fuente": "InputTuner",
+    "hdmi_1": "InputHDMI1",
+    "hdmi_2": "InputHDMI2",
+    "hdmi_3": "InputHDMI3",
+    "reproducir_pausar": "Play",
+    "adelantar": "Fwd",
+    "retroceder": "Rev"
+  }
+}

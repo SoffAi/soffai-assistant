@@ -1,0 +1,29 @@
+{
+  "id": "midea-ac",
+  "nombre": "Aire Acondicionado Midea / OEM",
+  "marcas": ["Midea", "Kendal", "Anwo", "Carrier", "Nex", "Splendid", "Khone", "Wurden"],
+  "version": "1.0.0",
+  "vinculacion": {
+    "metodo": "credenciales_locales",
+    "campos_requeridos": ["ip", "device_id", "token", "key"],
+    "instruccion": "Conecta el aire acondicionado a tu red Wi-Fi e ingresa su IP, Device ID, Token y Key."
+  },
+  "capacidades": [
+    "encender",
+    "apagar",
+    "fijar_temperatura",
+    "subir_temperatura",
+    "bajar_temperatura",
+    "modo_auto",
+    "modo_frio",
+    "modo_calor",
+    "modo_seco",
+    "modo_ventilador",
+    "ventilador_auto",
+    "ventilador_bajo",
+    "ventilador_medio",
+    "ventilador_alto",
+    "oscilar_encender",
+    "oscilar_apagar"
+  ]
+}

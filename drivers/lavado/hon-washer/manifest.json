@@ -1,0 +1,24 @@
+{
+  "id": "hon-washer",
+  "nombre": "Lavadora Haier / Candy / Hoover (hOn)",
+  "marcas": ["Haier", "Candy", "Hoover"],
+  "version": "1.0.0",
+  "vinculacion": {
+    "metodo": "oauth_o_token",
+    "campos_requeridos": ["mac", "id_token", "cognito_token"],
+    "instruccion": "Vincula tu lavadora en la app hOn, activa el control remoto e ingresa su MAC, id_token y cognito_token."
+  },
+  "capacidades": [
+    "encender",
+    "apagar",
+    "iniciar",
+    "pausar",
+    "detener",
+    "ciclo_algodon",
+    "ciclo_sintetico",
+    "ciclo_rapido",
+    "ciclo_delicado",
+    "ciclo_centrifugado",
+    "consultar_estado"
+  ]
+}

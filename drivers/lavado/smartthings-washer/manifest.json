@@ -1,0 +1,24 @@
+{
+  "id": "smartthings-washer",
+  "nombre": "Lavadora Samsung (SmartThings)",
+  "marcas": ["Samsung"],
+  "version": "1.0.0",
+  "vinculacion": {
+    "metodo": "oauth_o_token",
+    "campos_requeridos": ["device_id", "token"],
+    "instruccion": "Vincula tu lavadora en la app SmartThings (activa el modo Control Remoto en el panel de la lavadora) e ingresa su Device ID y Token."
+  },
+  "capacidades": [
+    "encender",
+    "apagar",
+    "iniciar",
+    "pausar",
+    "detener",
+    "ciclo_algodon",
+    "ciclo_sintetico",
+    "ciclo_rapido",
+    "ciclo_delicado",
+    "ciclo_centrifugado",
+    "consultar_estado"
+  ]
+}

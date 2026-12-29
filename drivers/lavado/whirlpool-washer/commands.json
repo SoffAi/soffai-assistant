@@ -1,0 +1,14 @@
+{
+  "acciones": {
+    "encender": { "atributo": "Sys_OperationSetPower", "valor": "1" },
+    "apagar": { "atributo": "Sys_OperationSetPower", "valor": "0" },
+    "iniciar": { "atributo": "WashCavity_OpSetOperations", "valor": "2" },
+    "pausar": { "atributo": "WashCavity_OpSetOperations", "valor": "4" },
+    "detener": { "atributo": "WashCavity_OpSetOperations", "valor": "1" },
+    "ciclo_algodon": { "atributo": "WashCavity_CycleSetCommonCycles", "valor": "2" },
+    "ciclo_sintetico": { "atributo": "WashCavity_CycleSetCommonCycles", "valor": "7" },
+    "ciclo_rapido": { "atributo": "WashCavity_CycleSetCommonCycles", "valor": "15" },
+    "ciclo_delicado": { "atributo": "WashCavity_CycleSetCommonCycles", "valor": "5" },
+    "ciclo_centrifugado": { "atributo": "WashCavity_CycleSetCommonCycles", "valor": "12" }
+  }
+}

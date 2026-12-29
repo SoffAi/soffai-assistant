@@ -1,0 +1,14 @@
+{
+  "acciones": {
+    "encender": { "comando": "startProgram", "parametros": { "onOffStatus": "1" } },
+    "apagar": { "comando": "stopProgram", "parametros": { "onOffStatus": "0" } },
+    "iniciar": { "comando": "startProgram", "parametros": { "machMode": "2" } },
+    "pausar": { "comando": "pauseProgram", "parametros": { "machMode": "3" } },
+    "detener": { "comando": "stopProgram", "parametros": { "machMode": "1" } },
+    "ciclo_algodon": { "comando": "startProgram", "parametros": { "prCode": "1" } },
+    "ciclo_sintetico": { "comando": "startProgram", "parametros": { "prCode": "2" } },
+    "ciclo_rapido": { "comando": "startProgram", "parametros": { "prCode": "5" } },
+    "ciclo_delicado": { "comando": "startProgram", "parametros": { "prCode": "4" } },
+    "ciclo_centrifugado": { "comando": "startProgram", "parametros": { "prCode": "9" } }
+  }
+}

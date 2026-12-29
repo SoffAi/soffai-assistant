@@ -1,0 +1,24 @@
+{
+  "id": "whirlpool-washer",
+  "nombre": "Lavadora Whirlpool / Maytag / KitchenAid",
+  "marcas": ["Whirlpool", "Maytag", "KitchenAid"],
+  "version": "1.0.0",
+  "vinculacion": {
+    "metodo": "oauth_o_token",
+    "campos_requeridos": ["said", "access_token"],
+    "instruccion": "Vincula tu lavadora en la app Whirlpool, activa el control remoto e ingresa su SAID y Access Token."
+  },
+  "capacidades": [
+    "encender",
+    "apagar",
+    "iniciar",
+    "pausar",
+    "detener",
+    "ciclo_algodon",
+    "ciclo_sintetico",
+    "ciclo_rapido",
+    "ciclo_delicado",
+    "ciclo_centrifugado",
+    "consultar_estado"
+  ]
+}
