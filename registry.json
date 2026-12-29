@@ -44,6 +44,44 @@
       "categoria": "tv",
       "nombre": "Philips Smart TV (Saphi / Titan OS)",
       "ruta": "drivers/tv/philips-jointspace"
+    },
+    {
+      "id": "midea-ac",
+      "categoria": "clima",
+      "nombre": "Aire Acondicionado Midea / OEM",
+      "marcas": ["Midea", "Kendal", "Anwo", "Carrier", "Nex", "Splendid", "Khone", "Wurden"],
+      "ruta": "drivers/clima/midea-ac"
+    },
+    {
+      "id": "gree-ac",
+      "categoria": "clima",
+      "nombre": "Aire Acondicionado Gree / Clark / Toyotomi",
+      "marcas": ["Gree", "Clark", "Toyotomi", "Lennox", "Daitsu"],
+      "ruta": "drivers/clima/gree-ac"
+    },
+    {
+      "id": "tuya-ac",
+      "categoria": "clima",
+      "nombre": "Aire Acondicionado Tuya / Smart Life",
+      "marcas": ["Tuya", "Smart Life", "Genérico Wi-Fi"],
+      "ruta": "drivers/clima/tuya-ac"
+    },
+    {
+      "id": "smartthings-ac",
+      "categoria": "clima",
+      "nombre": "Aire Acondicionado Samsung (SmartThings / WindFree)",
+      "marcas": ["Samsung"],
+      "ruta": "drivers/clima/smartthings-ac"
+    },
+    {
+      "id": "lg-thinq-ac",
+      "categoria": "clima",
+      "nombre": "Aire Acondicionado LG (ThinQ / Dual Inverter)",
+      "marcas": ["LG"],
+      "ruta": "drivers/clima/lg-thinq-ac"
     }
+
+
+
   ]
 }
