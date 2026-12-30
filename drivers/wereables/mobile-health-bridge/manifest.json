@@ -1,0 +1,22 @@
+{
+  "id": "mobile-health-bridge",
+  "nombre": "Relojes Inteligentes (Apple Health / Health Connect)",
+  "marcas": ["Apple Watch", "Samsung Galaxy Watch", "Xiaomi", "Amazfit", "Huawei", "Garmin", "Polar", "Pixel Watch"],
+  "version": "1.0.0",
+  "vinculacion": {
+    "metodo": "puente_app_movil",
+    "campos_requeridos": ["usuario_nombre", "plataforma"],
+    "instruccion": "Otorga permisos de lectura en Apple Salud (iOS) o Health Connect (Android) dentro de la app móvil para sincronizar tu reloj."
+  },
+  "capacidades": [
+    "frecuencia_cardiaca",
+    "hrv",
+    "oxigeno_sangre",
+    "pasos",
+    "calorias",
+    "sueno_estado",
+    "sueno_minutos",
+    "estres",
+    "temperatura_corporal"
+  ]
+}

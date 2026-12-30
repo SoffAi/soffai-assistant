@@ -239,6 +239,20 @@
       ],
       "ruta": "drivers/lavado/whirlpool-washer",
       "version": "1.0.0"
+    },
+    {
+      "id": "mobile-health-bridge",
+      "categoria": "wearables",
+      "nombre": "Relojes Inteligentes (Apple Health / Health Connect)",
+      "marcas": ["Apple Watch", "Samsung Galaxy Watch", "Xiaomi", "Amazfit", "Huawei", "Garmin", "Polar", "Pixel Watch"],
+      "ruta": "drivers/wearables/mobile-health-bridge"
+    },
+    {
+      "id": "fitbit-cloud",
+      "categoria": "wearables",
+      "nombre": "Fitbit / Google Pixel Watch (Cloud API)",
+      "marcas": ["Fitbit", "Google Pixel Watch"],
+      "ruta": "drivers/wearables/fitbit-cloud"
     }
   ]
 }

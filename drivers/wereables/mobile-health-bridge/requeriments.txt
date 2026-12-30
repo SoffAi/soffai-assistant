@@ -1,0 +1,1 @@
+# No requiere librerías externas; usa módulos nativos de Python

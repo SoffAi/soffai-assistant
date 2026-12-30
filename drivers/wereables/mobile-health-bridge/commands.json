@@ -1,0 +1,13 @@
+{
+  "metricas": {
+    "frecuencia_cardiaca": { "clave": "heart_rate_bpm", "unidad": "bpm" },
+    "hrv": { "clave": "hrv_rmssd_ms", "unidad": "ms" },
+    "oxigeno_sangre": { "clave": "spo2_percent", "unidad": "%" },
+    "pasos": { "clave": "steps_count", "unidad": "pasos" },
+    "calorias": { "clave": "active_calories_kcal", "unidad": "kcal" },
+    "sueno_estado": { "clave": "sleep_stage", "unidad": "estado" },
+    "sueno_minutos": { "clave": "sleep_duration_min", "unidad": "min" },
+    "estres": { "clave": "stress_level", "unidad": "0-100" },
+    "temperatura_corporal": { "clave": "body_temp_c", "unidad": "°C" }
+  }
+}
