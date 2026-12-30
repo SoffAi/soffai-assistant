@@ -6,6 +6,7 @@ from androidtvremote2 import AndroidTVRemote
 
 class Driver:
     def __init__(self):
+        self.conexiones = {}
         ruta_actual = os.path.dirname(__file__)
         with open(os.path.join(ruta_actual, "commands.json"), "r", encoding="utf-8") as f:
             self.commands = json.load(f)
@@ -37,32 +38,41 @@ class Driver:
         os.remove(sesion["key_path"])
         return {"ip": ip, "cert": cert_pem, "key": key_pem}
 
-    async def ejecutar(self, credenciales: dict, accion: str, valor=None):
-        with tempfile.NamedTemporaryFile("w", delete=False, suffix=".pem") as cf:
-            cf.write(credenciales["cert"])
-            cert_path = cf.name
-        with tempfile.NamedTemporaryFile("w", delete=False, suffix=".pem") as kf:
-            kf.write(credenciales["key"])
-            key_path = kf.name
-
+    async def _conectar(self, credenciales: dict):
+        rutas = []
+        for parte in ("cert", "key"):
+            with tempfile.NamedTemporaryFile("w", delete=False, suffix=".pem") as f:
+                f.write(credenciales[parte])
+                rutas.append(f.name)
         try:
-            remote = AndroidTVRemote("SoffAi", cert_path, key_path, credenciales["ip"])
+            remote = AndroidTVRemote("SoffAi", rutas[0], rutas[1], credenciales["ip"])
             await remote.async_connect()
-
-            if accion == "canal" and valor is not None:
-                digitos = self.commands["digitos"]
-                for caracter in str(valor):
-                    tecla = digitos.get(caracter)
-                    if tecla:
-                        remote.send_key_command(tecla)
-                        await asyncio.sleep(0.15)
-                remote.send_key_command(digitos["confirmar"])
-            else:
-                tecla = self.commands["acciones"][accion]
-                remote.send_key_command(tecla)
-
-            remote.disconnect()
+            return remote
         finally:
-            os.remove(cert_path)
-            os.remove(key_path)
+            for ruta in rutas:
+                os.remove(ruta)
 
+    async def _tecla(self, credenciales: dict, tecla: str):
+        ip = credenciales["ip"]
+        for intento in (1, 2):
+            try:
+                if ip not in self.conexiones:
+                    self.conexiones[ip] = await self._conectar(credenciales)
+                self.conexiones[ip].send_key_command(tecla)
+                return
+            except Exception:
+                anterior = self.conexiones.pop(ip, None)
+                if anterior:
+                    anterior.disconnect()
+                if intento == 2:
+                    raise
+
+    async def ejecutar(self, credenciales: dict, accion: str, valor=None):
+        if accion == "canal" and valor is not None:
+            digitos = self.commands["digitos"]
+            teclas = [digitos[c] for c in str(valor) if c in digitos] + [digitos["confirmar"]]
+        else:
+            teclas = [self.commands["acciones"][accion]]
+        for tecla in teclas:
+            await self._tecla(credenciales, tecla)
+            await asyncio.sleep(0.12)
