@@ -253,6 +253,28 @@
       "nombre": "Fitbit / Google Pixel Watch (Cloud API)",
       "marcas": ["Fitbit", "Google Pixel Watch"],
       "ruta": "drivers/wearables/fitbit-cloud"
+    },
+    {
+      "id": "ipp-printer",
+      "categoria": "impresoras",
+      "nombre": "Impresora Wi-Fi / Red Universal (IPP / AirPrint)",
+      "marcas": ["HP", "Epson", "Brother", "Canon", "Samsung", "Xerox", "Lexmark", "Ricoh", "Kyocera"],
+      "ruta": "drivers/impresoras/ipp-printer"
+    },
+    {
+      "id": "raw-socket-printer",
+      "categoria": "impresoras",
+      "nombre": "Impresora de Red Clásica / Térmica (Puerto 9100)",
+      "marcas": ["HP", "Brother", "Epson", "Samsung", "Zebra", "Ricoh", "Lexmark", "Kyocera"],
+      "ruta": "drivers/impresoras/raw-socket-printer"
+    },
+    {
+      "id": "brother-ql-printer",
+      "categoria": "impresoras",
+      "nombre": "Impresora de Etiquetas Brother QL (Wi-Fi)",
+      "marcas": ["Brother"],
+      "ruta": "drivers/impresoras/brother-ql-printer"
     }
+
   ]
 }
