@@ -1,0 +1,19 @@
+{
+  "id": "fitbit-cloud",
+  "nombre": "Fitbit / Google Pixel Watch (Cloud API)",
+  "marcas": ["Fitbit", "Google Pixel Watch"],
+  "version": "1.0.0",
+  "vinculacion": {
+    "metodo": "oauth_o_token",
+    "campos_requeridos": ["access_token"],
+    "instruccion": "Inicia sesión con tu cuenta Fitbit / Google y autoriza el acceso a tus métricas de salud."
+  },
+  "capacidades": [
+    "frecuencia_cardiaca",
+    "oxigeno_sangre",
+    "pasos",
+    "sueno_minutos",
+    "hrv",
+    "consultar_estado"
+  ]
+}

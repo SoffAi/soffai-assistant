@@ -1,0 +1,4 @@
+{
+  "modelos_soportados": ["QL-800", "QL-810W", "QL-820NWB", "QL-1110NWB"],
+  "etiqueta_defecto": "62"
+}

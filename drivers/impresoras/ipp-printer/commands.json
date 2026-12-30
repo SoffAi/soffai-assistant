@@ -1,0 +1,20 @@
+{
+  "atributos_consulta": [
+    "printer-state",
+    "printer-state-reasons",
+    "marker-names",
+    "marker-levels",
+    "marker-high-levels"
+  ],
+  "estados_ipp": {
+    "3": "lista",
+    "4": "imprimiendo",
+    "5": "detenida_o_error"
+  },
+  "formatos_soportados": [
+    "application/pdf",
+    "image/jpeg",
+    "image/png",
+    "application/octet-stream"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "puerto_defecto": 9100,
+  "formatos_soportados": [
+    "application/pdf",
+    "application/postscript",
+    "application/octet-stream"
+  ]
+}

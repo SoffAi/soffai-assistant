@@ -1,0 +1,9 @@
+{
+  "endpoints": {
+    "frecuencia_cardiaca": "/1/user/-/activities/heart/date/today/1d/1min.json",
+    "oxigeno_sangre": "/1/user/-/spo2/date/today.json",
+    "sueno": "/1.2/user/-/sleep/date/today.json",
+    "pasos": "/1/user/-/activities/date/today.json",
+    "hrv": "/1/user/-/hrv/date/today.json"
+  }
+}
