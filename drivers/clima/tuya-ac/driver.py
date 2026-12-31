@@ -61,6 +61,18 @@ class Driver:
             self.conexiones.pop(equipo, None)
         raise ConnectionError(f"Error Tuya: {respuesta['Error']}")
 
+    def _leer(self, credenciales: dict) -> bool | None:
+        try:
+            dato = self._dispositivo(credenciales).status().get("dps", {}).get("1")
+        except Exception:
+            return None
+        return None if dato is None else bool(dato)
+
+    async def estado(self, credenciales: dict) -> bool | None:
+        """True encendido, False apagado, None si no se sabe."""
+        async with self.turno:
+            return await asyncio.to_thread(self._leer, credenciales)
+
     async def ejecutar(self, credenciales: dict, accion: str, valor=None):
         async with self.turno:  # una orden a la vez
             await asyncio.to_thread(self._enviar, credenciales, accion, valor)
