@@ -1,11 +1,16 @@
 {
   "id": "brother-ql-printer",
   "nombre": "Impresora de Etiquetas Brother QL (Wi-Fi)",
-  "marcas": ["Brother"],
-  "version": "1.0.0",
+  "marcas": [
+    "Brother"
+  ],
+  "version": "1.2.0",
   "vinculacion": {
     "metodo": "ip_y_modelo",
-    "campos_requeridos": ["ip", "modelo"],
+    "campos_requeridos": [
+      "ip",
+      "modelo"
+    ],
     "instruccion": "Conecta tu impresora Brother QL al Wi-Fi e ingresa su IP y modelo (ej. QL-810W)."
   },
   "capacidades": [

@@ -1,11 +1,16 @@
 {
   "id": "philips-jointspace",
   "nombre": "Philips Smart TV (Saphi / Titan OS)",
-  "marcas": ["Philips"],
-  "version": "1.1.0",
+  "marcas": [
+    "Philips"
+  ],
+  "version": "1.2.0",
   "vinculacion": {
     "metodo": "ip_y_mac",
-    "campos_requeridos": ["ip", "mac"],
+    "campos_requeridos": [
+      "ip",
+      "mac"
+    ],
     "instruccion": "Conecta tu televisor Philips a la misma red Wi-Fi e ingresa su IP y dirección MAC."
   },
   "capacidades": [

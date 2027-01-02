@@ -1,4 +1,5 @@
 import json
+import mimetypes
 import os
 from pyipp import IPP
 from pyipp.enums import IppOperation
@@ -33,7 +34,7 @@ class Driver:
                 for marker in impresora.markers:
                     tintas[marker.name] = {
                         "nivel_porcentaje": marker.level,
-                        "tipo": marker.type
+                        "tipo": marker.marker_type
                     }
                 return {
                     "modelo": impresora.info.name,
@@ -42,9 +43,11 @@ class Driver:
                     "consumibles": tintas
                 }
 
-            if accion == "imprimir_archivo" and isinstance(valor, dict):
+            if accion == "imprimir_archivo" and valor:
+                if not isinstance(valor, dict):
+                    valor = {"ruta_archivo": str(valor).strip().strip('"')}
                 ruta_archivo = valor["ruta_archivo"]
-                tipo_mime = valor.get("mime", "application/pdf")
+                tipo_mime = valor.get("mime") or mimetypes.guess_type(ruta_archivo)[0] or "application/octet-stream"
                 with open(ruta_archivo, "rb") as f:
                     datos_doc = f.read()
 

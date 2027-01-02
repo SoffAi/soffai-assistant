@@ -2,6 +2,7 @@ import asyncio
 import json
 import os
 from pybravia import BraviaClient
+from wakeonlan import send_magic_packet
 
 class Driver:
     def __init__(self):
@@ -12,14 +13,26 @@ class Driver:
     async def vincular(self, datos: dict) -> dict:
         ip = datos["ip"]
         psk = datos["psk"]
-        client = BraviaClient(ip, psk=psk)
-        await client.connect()
-        await client.disconnect()
-        return {"ip": ip, "psk": psk}
+        client = BraviaClient(ip, mac=datos.get("mac"))
+        try:
+            await client.connect(psk=psk)
+        finally:
+            await client.disconnect()
+        return {"ip": ip, "mac": datos.get("mac", ""), "psk": psk}
 
     async def ejecutar(self, credenciales: dict, accion: str, valor=None):
-        client = BraviaClient(credenciales["ip"], psk=credenciales["psk"])
-        await client.connect()
+        client = BraviaClient(credenciales["ip"], mac=credenciales.get("mac") or None)
+        if accion == "encender":  # apagada puede no contestar: primero Wake-on-LAN
+            try:
+                await client.connect(psk=credenciales["psk"])
+            except Exception:
+                if not credenciales.get("mac"):
+                    raise
+                send_magic_packet(credenciales["mac"])
+                await client.disconnect()
+                return
+        else:
+            await client.connect(psk=credenciales["psk"])
 
         try:
             if accion == "encender":
@@ -40,6 +53,7 @@ class Driver:
                 return
 
             tecla = self.commands["acciones"][accion]
-            await client.send_command(tecla)
+            if not await client.send_command(tecla):
+                raise ValueError(f"La TV no admite la tecla {tecla}")
         finally:
             await client.disconnect()

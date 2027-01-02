@@ -1,60 +1,106 @@
+import asyncio
+import time
 import json
 import os
+
+
+def _comandos() -> dict:
+    with open(os.path.join(os.path.dirname(__file__), "commands.json"), "r", encoding="utf-8") as f:
+        return json.load(f)
+
 import aiohttp
 
-BASE_URL = "https://home-connect.com"
+API = "https://api.home-connect.com/api/homeappliances"
+TOKEN = "https://api.home-connect.com/security/oauth/token"
+MEDIA = "application/vnd.bsh.sdk.v1+json"
+
 
 class Driver:
     def __init__(self):
-        ruta_actual = os.path.dirname(__file__)
-        with open(os.path.join(ruta_actual, "commands.json"), "r", encoding="utf-8") as f:
-            self.commands = json.load(f)
+        self.commands = _comandos()
+        self.turno = asyncio.Lock()
+        self.tokens = {}
 
-    def _headers(self, token: str) -> dict:
-        return {
-            "Authorization": f"Bearer {token}",
-            "Accept": "application/vnd.bsh.sdk.v1+json",
-            "Content-Type": "application/vnd.bsh.sdk.v1+json"
-        }
+    async def _renovar(self, session, cred: dict):
+        async with self.turno:
+            nuevo = self.tokens.get(cred["client_secret"])
+            if nuevo and nuevo["expira"] > cred.get("expira", 0):
+                cred.update(nuevo)
+            if cred.get("access_token") and cred.get("expira", 0) > time.time() + 60:
+                return
+            datos = {"grant_type": "refresh_token", "refresh_token": cred["refresh_token"],
+                     "client_secret": cred["client_secret"]}
+            async with session.post(TOKEN, data=datos) as r:
+                if r.status != 200:
+                    raise ConnectionError(f"Home Connect no renovó el token ({r.status})")
+                t = await r.json(content_type=None)
+            nuevo = {"access_token": t["access_token"],
+                     "refresh_token": t.get("refresh_token", cred["refresh_token"]),
+                     "expira": time.time() + int(t.get("expires_in", 86400))}
+            cred.update(nuevo)
+            self.tokens[cred["client_secret"]] = nuevo
+
+    async def _pedir(self, s, cred: dict, metodo: str, ruta: str = "", datos: dict | None = None):
+        await self._renovar(s, cred)
+        cabeceras = {"Authorization": f"Bearer {cred['access_token']}", "Accept": MEDIA}
+        cuerpo = None
+        if datos is not None:
+            cabeceras["Content-Type"] = MEDIA
+            cuerpo = json.dumps({"data": datos})
+        async with s.request(metodo, API + ruta, headers=cabeceras, data=cuerpo) as r:
+            if r.status >= 300:
+                raise ConnectionError(f"Home Connect {r.status}: {(await r.text())[:200]}")
+            if r.status == 204:
+                return {}
+            return (await r.json(content_type=None) or {}).get("data", {})
+
+    def _sesion(self):
+        return aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=15))
 
     async def vincular(self, datos: dict) -> dict:
-        ha_id = datos["ha_id"]
-        token = datos["access_token"]
-        url = f"{BASE_URL}/{ha_id}"
-        async with aiohttp.ClientSession() as session:
-            async with session.get(url, headers=self._headers(token), timeout=10) as resp:
-                if resp.status != 200:
-                    raise ConnectionError("haId o Access Token de Home Connect inválido")
-        return {"ha_id": ha_id, "access_token": token}
+        cred = {k: datos[k].strip() for k in ("client_secret", "refresh_token")}
+        async with self._sesion() as s:
+            lista = (await self._pedir(s, cred, "GET")).get("homeappliances", [])
+        equipos = [e for e in lista if e.get("type") in ("Washer", "WasherDryer")]
+        elegido = datos.get("ha_id")
+        if not elegido and len(equipos) == 1:
+            elegido = equipos[0]["haId"]
+        if elegido not in [e["haId"] for e in equipos]:
+            for e in equipos:
+                print(f"{e.get('name')}: {e['haId']}")
+            print("refresh_token vigente:", cred["refresh_token"])
+            raise ValueError("Hay varias lavadoras o ninguna. Mira la terminal.")
+        cred["ha_id"] = elegido
+        return cred
 
     async def ejecutar(self, credenciales: dict, accion: str, valor=None):
-        ha_id = credenciales["ha_id"]
-        headers = self._headers(credenciales["access_token"])
+        base = f"/{credenciales['ha_id']}"
+        async with self._sesion() as s:
+            async def pedir(metodo, ruta, datos=None):
+                return await self._pedir(s, credenciales, metodo, base + ruta, datos)
 
-        async with aiohttp.ClientSession() as session:
             if accion == "consultar_estado":
-                url = f"{BASE_URL}/{ha_id}/status"
-                async with session.get(url, headers=headers, timeout=10) as resp:
-                    data = await resp.json()
-                    estados = {
-                        item["key"].split(".")[-1]: item["value"]
-                        for item in data.get("data", {}).get("status", [])
-                    }
-                    return estados
-
-            cmd = self.commands["acciones"][accion]
-
-            if cmd["tipo"] == "setting":
-                url = f"{BASE_URL}/{ha_id}/settings/{cmd['key']}"
-                payload = {"data": {"key": cmd["key"], "value": cmd["value"]}}
-                await session.put(url, headers=headers, json=payload)
-
-            elif cmd["tipo"] == "command":
-                url = f"{BASE_URL}/{ha_id}/commands/{cmd['key']}"
-                payload = {"data": {"key": cmd["key"], "value": cmd["value"]}}
-                await session.put(url, headers=headers, json=payload)
-
-            elif cmd["tipo"] == "program":
-                url = f"{BASE_URL}/{ha_id}/programs/selected"
-                payload = {"data": {"key": cmd["key"]}}
-                await session.put(url, headers=headers, json=payload)
+                estados = (await pedir("GET", "/status")).get("status", [])
+                return {e["key"].split(".")[-1]: str(e["value"]).split(".")[-1] for e in estados}
+            if accion in ("encender", "apagar"):
+                clave = "BSH.Common.Setting.PowerState"
+                estado = "On" if accion == "encender" else "Off"
+                await pedir("PUT", f"/settings/{clave}",
+                            {"key": clave, "value": f"BSH.Common.EnumType.PowerState.{estado}"})
+            elif accion == "iniciar":
+                programa = await pedir("GET", "/programs/selected")
+                await pedir("PUT", "/programs/active",
+                            {"key": programa["key"], "options": programa.get("options", [])})
+            elif accion == "detener":
+                await pedir("DELETE", "/programs/active")
+            elif accion == "pausar":
+                clave = "BSH.Common.Command.PauseProgram"
+                await pedir("PUT", f"/commands/{clave}", {"key": clave, "value": True})
+            else:  # ciclos: se elige entre los que ofrece tu lavadora
+                buscado = self.commands["programas"][accion]
+                lista = (await pedir("GET", "/programs/available")).get("programs", [])
+                clave = next((p["key"] for n in buscado for p in lista
+                              if p["key"].split(".Program.")[-1].startswith(n)), None)
+                if not clave:
+                    raise ValueError("Tu lavadora no ofrece ese ciclo")
+                await pedir("PUT", "/programs/selected", {"key": clave})

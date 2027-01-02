@@ -29,7 +29,9 @@ class Driver:
             except Exception:
                 return {"estado": "desconectada_o_ocupada", "puerto": puerto}
 
-        if accion == "imprimir_archivo" and isinstance(valor, dict):
+        if accion == "imprimir_archivo" and valor:
+            if not isinstance(valor, dict):
+                valor = {"ruta_archivo": str(valor).strip().strip('"')}
             ruta_archivo = valor["ruta_archivo"]
             with open(ruta_archivo, "rb") as f:
                 datos_doc = f.read()

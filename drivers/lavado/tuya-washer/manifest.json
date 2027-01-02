@@ -1,11 +1,22 @@
 {
   "id": "tuya-washer",
   "nombre": "Lavadora Wi-Fi (Tuya / Smart Life)",
-  "marcas": ["Tuya", "Smart Life", "Fensa", "Sindelen", "Thomas", "Genérico Wi-Fi"],
-  "version": "1.0.0",
+  "marcas": [
+    "Tuya",
+    "Smart Life",
+    "Fensa",
+    "Sindelen",
+    "Thomas",
+    "Genérico Wi-Fi"
+  ],
+  "version": "1.2.0",
   "vinculacion": {
     "metodo": "credenciales_locales",
-    "campos_requeridos": ["ip", "device_id", "local_key"],
+    "campos_requeridos": [
+      "ip",
+      "device_id",
+      "local_key"
+    ],
     "instruccion": "Vincula tu lavadora en la app Smart Life / Tuya, activa el control remoto en el panel e ingresa su IP, Device ID y Local Key."
   },
   "capacidades": [
@@ -14,11 +25,6 @@
     "iniciar",
     "pausar",
     "detener",
-    "ciclo_algodon",
-    "ciclo_sintetico",
-    "ciclo_rapido",
-    "ciclo_delicado",
-    "ciclo_centrifugado",
     "consultar_estado"
   ]
 }

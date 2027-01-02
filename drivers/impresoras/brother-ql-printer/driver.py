@@ -19,7 +19,9 @@ class Driver:
         }
 
     async def ejecutar(self, credenciales: dict, accion: str, valor=None):
-        if accion == "imprimir_archivo" and isinstance(valor, dict):
+        if accion == "imprimir_archivo" and valor:
+            if not isinstance(valor, dict):
+                valor = {"ruta_archivo": str(valor).strip().strip('"')}
             imagen = Image.open(valor["ruta_archivo"])
             qlr = BrotherQLRaster(credenciales["modelo"])
             instrucciones = convert(

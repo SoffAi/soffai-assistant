@@ -27,7 +27,7 @@ class Driver:
 
         url = f"http://{credenciales['ip']}:1925/6/input/key"
 
-        async with aiohttp.ClientSession() as session:
+        async with aiohttp.ClientSession(raise_for_status=True) as session:
             if accion == "canal" and valor is not None:
                 digitos = self.commands["digitos"]
                 for caracter in str(valor):

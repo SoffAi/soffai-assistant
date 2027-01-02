@@ -1,14 +1,24 @@
 {
   "acciones": {
-    "encender": { "dp": 1, "valor": true },
-    "apagar": { "dp": 1, "valor": false },
-    "iniciar": { "dp": 2, "valor": true },
-    "pausar": { "dp": 2, "valor": false },
-    "detener": { "dp": 1, "valor": false },
-    "ciclo_algodon": { "dp": 4, "valor": "cotton" },
-    "ciclo_sintetico": { "dp": 4, "valor": "synthetic" },
-    "ciclo_rapido": { "dp": 4, "valor": "quick" },
-    "ciclo_delicado": { "dp": 4, "valor": "delicate" },
-    "ciclo_centrifugado": { "dp": 4, "valor": "spin" }
+    "encender": {
+      "dp": 1,
+      "valor": true
+    },
+    "apagar": {
+      "dp": 1,
+      "valor": false
+    },
+    "iniciar": {
+      "dp": 2,
+      "valor": true
+    },
+    "pausar": {
+      "dp": 2,
+      "valor": false
+    },
+    "detener": {
+      "dp": 1,
+      "valor": false
+    }
   }
 }

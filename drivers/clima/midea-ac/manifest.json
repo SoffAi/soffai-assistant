@@ -1,12 +1,26 @@
 {
   "id": "midea-ac",
   "nombre": "Aire Acondicionado Midea / OEM",
-  "marcas": ["Midea", "Kendal", "Anwo", "Carrier", "Nex", "Splendid", "Khone", "Wurden"],
-  "version": "1.0.0",
+  "marcas": [
+    "Midea",
+    "Kendal",
+    "Anwo",
+    "Carrier",
+    "Nex",
+    "Splendid",
+    "Khone",
+    "Wurden"
+  ],
+  "version": "1.2.0",
   "vinculacion": {
     "metodo": "credenciales_locales",
-    "campos_requeridos": ["ip", "device_id", "token", "key"],
-    "instruccion": "Conecta el aire acondicionado a tu red Wi-Fi e ingresa su IP, Device ID, Token y Key."
+    "campos_requeridos": [
+      "ip",
+      "device_id",
+      "token",
+      "key"
+    ],
+    "instruccion": "Ejecuta: uv run msmart-ng discover IP_DEL_AIRE. Copia el Device ID, Token y Key que muestra."
   },
   "capacidades": [
     "encender",

@@ -1,12 +1,21 @@
 {
   "id": "homeconnect-washer",
   "nombre": "Lavadora Bosch / Siemens / Balay (Home Connect)",
-  "marcas": ["Bosch", "Siemens", "Balay", "Neff", "Gaggenau"],
-  "version": "1.0.0",
+  "marcas": [
+    "Bosch",
+    "Siemens",
+    "Balay",
+    "Neff",
+    "Gaggenau"
+  ],
+  "version": "1.2.0",
   "vinculacion": {
-    "metodo": "oauth_o_token",
-    "campos_requeridos": ["ha_id", "access_token"],
-    "instruccion": "Vincula tu lavadora en la app Home Connect, activa el Inicio Remoto en el panel e ingresa su haId y Access Token."
+    "metodo": "oauth",
+    "campos_requeridos": [
+      "client_secret",
+      "refresh_token"
+    ],
+    "instruccion": "Ejecuta herramientas/token_homeconnect.py (ver herramientas/README.md) y activa Inicio Remoto en la lavadora."
   },
   "capacidades": [
     "encender",

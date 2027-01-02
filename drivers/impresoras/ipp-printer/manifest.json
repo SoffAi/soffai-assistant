@@ -1,11 +1,23 @@
 {
   "id": "ipp-printer",
   "nombre": "Impresora Wi-Fi / Red Universal (IPP / AirPrint)",
-  "marcas": ["HP", "Epson", "Brother", "Canon", "Samsung", "Xerox", "Lexmark", "Ricoh", "Kyocera"],
-  "version": "1.0.0",
+  "marcas": [
+    "HP",
+    "Epson",
+    "Brother",
+    "Canon",
+    "Samsung",
+    "Xerox",
+    "Lexmark",
+    "Ricoh",
+    "Kyocera"
+  ],
+  "version": "1.2.0",
   "vinculacion": {
     "metodo": "solo_ip",
-    "campos_requeridos": ["ip"],
+    "campos_requeridos": [
+      "ip"
+    ],
     "instruccion": "Conecta tu impresora a la misma red Wi-Fi o cable LAN e ingresa su dirección IP local."
   },
   "capacidades": [

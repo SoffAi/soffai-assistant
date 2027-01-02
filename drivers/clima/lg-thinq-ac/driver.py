@@ -1,74 +1,72 @@
 import json
 import os
-import uuid
-import aiohttp
 
-BASE_URL = "https://lgthinq.com"
+
+def _comandos() -> dict:
+    with open(os.path.join(os.path.dirname(__file__), "commands.json"), "r", encoding="utf-8") as f:
+        return json.load(f)
+import uuid
+
+import aiohttp
+from thinqconnect import ThinQApi
+from thinqconnect.devices.air_conditioner import AirConditionerDevice
+from thinqconnect.devices.const import Property
+
+TIPOS = ("DEVICE_AIR_CONDITIONER",)
+
 
 class Driver:
     def __init__(self):
-        ruta_actual = os.path.dirname(__file__)
-        with open(os.path.join(ruta_actual, "commands.json"), "r", encoding="utf-8") as f:
-            self.commands = json.load(f)
+        self.commands = _comandos()
 
-    def _headers(self, creds: dict) -> dict:
-        return {
-            "Authorization": f"Bearer {creds['access_token']}",
-            "x-api-key": "VGhpblEyLjAgU0VSVklDRQ==",
-            "x-country-code": creds.get("pais", "CL"),
-            "x-language-code": "es-CL",
-            "x-message-id": str(uuid.uuid4()),
-            "x-client-id": creds.get("client_id", "soffai-assistant-client"),
-            "Content-Type": "application/json"
-        }
+    def _api(self, session, cred: dict) -> ThinQApi:
+        return ThinQApi(session, cred["access_token"], cred.get("pais", "CL"), cred["client_id"])
+
+    def _sesion(self):
+        return aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=15))
 
     async def vincular(self, datos: dict) -> dict:
-        creds = {
-            "device_id": datos["device_id"],
-            "access_token": datos["access_token"],
-            "pais": datos.get("pais", "CL"),
-            "client_id": datos.get("client_id", str(uuid.uuid4()))
-        }
-        url = f"{BASE_URL}/{creds['device_id']}"
-        async with aiohttp.ClientSession() as session:
-            async with session.get(url, headers=self._headers(creds), timeout=10) as resp:
-                if resp.status != 200:
-                    raise ConnectionError("Token o Device ID de LG ThinQ inválido")
-        return creds
+        cred = {"access_token": datos["access_token"].strip(), "pais": datos.get("pais", "CL"),
+                "client_id": f"soffai-{uuid.uuid4()}"}
+        async with self._sesion() as s:
+            lista = await self._api(s, cred).async_get_device_list() or []
+        equipos = [e for e in lista if e.get("deviceInfo", {}).get("deviceType") in TIPOS]
+        elegido = datos.get("device_id")
+        if not elegido and len(equipos) == 1:
+            elegido = equipos[0]["deviceId"]
+        if elegido not in [e["deviceId"] for e in equipos]:
+            for e in equipos:
+                print(f"{e['deviceInfo'].get('alias')}: {e['deviceId']}")
+            raise ValueError("Hay varios equipos LG de este tipo o ninguno. Mira la terminal.")
+        cred["device_id"] = elegido
+        return cred
+
+    async def _aire(self, s, cred: dict) -> AirConditionerDevice:
+        api = self._api(s, cred)
+        equipo = cred["device_id"]
+        perfil = await api.async_get_device_profile(equipo)
+        aire = AirConditionerDevice(api, equipo, "DEVICE_AIR_CONDITIONER", "", "", True, profile=perfil)
+        aire.set_status(await api.async_get_device_status(equipo))
+        return aire
+
+    async def estado(self, credenciales: dict) -> bool | None:
+        async with self._sesion() as s:
+            valor = (await self._aire(s, credenciales)).get_status("air_con_operation_mode")
+        return None if valor is None else valor != "POWER_OFF"
 
     async def ejecutar(self, credenciales: dict, accion: str, valor=None):
-        url = f"{BASE_URL}/{credenciales['device_id']}/control-sync"
         rango = self.commands["rango_temperatura"]
-        headers = self._headers(credenciales)
-
-        async with aiohttp.ClientSession() as session:
-            if accion == "fijar_temperatura" and valor is not None:
-                temp = max(rango["min"], min(rango["max"], int(valor)))
-                payload = {
-                    "ctrlKey": "basicCtrl",
-                    "command": "Set",
-                    "dataKey": "airState.tempState.target",
-                    "dataValue": temp
-                }
-            elif accion in ("subir_temperatura", "bajar_temperatura"):
-                async with session.get(f"{BASE_URL}/{credenciales['device_id']}", headers=headers) as st:
-                    data = await st.json()
-                    actual = int(data["result"]["snapshot"]["airState.tempState.target"])
-                nuevo = actual + rango["paso"] if accion == "subir_temperatura" else actual - rango["paso"]
-                temp = max(rango["min"], min(rango["max"], nuevo))
-                payload = {
-                    "ctrlKey": "basicCtrl",
-                    "command": "Set",
-                    "dataKey": "airState.tempState.target",
-                    "dataValue": temp
-                }
-            else:
-                cmd = self.commands["acciones"][accion]
-                payload = {
-                    "ctrlKey": cmd["ctrlKey"],
-                    "command": cmd["comando"],
-                    "dataKey": cmd["dataKey"],
-                    "dataValue": cmd["dataValue"]
-                }
-
-            await session.post(url, headers=headers, json=payload)
+        async with self._sesion() as s:
+            aire = await self._aire(s, credenciales)
+            if accion in ("fijar_temperatura", "subir_temperatura", "bajar_temperatura"):
+                if accion == "fijar_temperatura":
+                    temp = int(valor)
+                else:
+                    actual = int(aire.get_status("target_temperature_c"))
+                    temp = actual + (rango["paso"] if accion == "subir_temperatura" else -rango["paso"])
+                temp = max(rango["min"], min(rango["max"], temp))
+                await aire.do_multi_attribute_command(
+                    {Property.TARGET_TEMPERATURE_C: temp, Property.TEMPERATURE_UNIT: "C"})
+                return
+            c = self.commands["acciones"][accion]
+            await getattr(aire, c["metodo"])(c["valor"])

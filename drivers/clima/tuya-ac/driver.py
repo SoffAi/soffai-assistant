@@ -20,15 +20,15 @@ class Driver:
         )
 
     async def vincular(self, datos: dict) -> dict:
-        dev = self._dispositivo(datos)
-        estado = dev.status()
-        if "Error" in estado:
-            raise ConnectionError(f"Error Tuya: {estado['Error']}")
-        return {
-            "ip": datos["ip"],
-            "device_id": datos["device_id"],
-            "local_key": datos["local_key"]
-        }
+        # cada equipo usa una versión del protocolo: se prueba cuál responde
+        for version in (3.3, 3.4, 3.5):
+            dev = self._dispositivo({**datos, "version": version})
+            dev.set_socketTimeout(3)
+            estado = await asyncio.to_thread(dev.status)
+            if "Error" not in estado:
+                return {"ip": datos["ip"], "device_id": datos["device_id"],
+                        "local_key": datos["local_key"], "version": version}
+        raise ConnectionError(f"Error Tuya: {estado['Error']}")
 
     def _enviar(self, credenciales: dict, accion: str, valor):
         """Usa la conexión abierta; si se cayó, reconecta una vez."""

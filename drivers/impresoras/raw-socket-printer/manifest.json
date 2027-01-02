@@ -1,15 +1,25 @@
 {
   "id": "raw-socket-printer",
   "nombre": "Impresora de Red Clásica / Térmica (Puerto 9100)",
-  "marcas": ["HP", "Brother", "Epson", "Samsung", "Zebra", "Ricoh", "Lexmark", "Kyocera"],
-  "version": "1.0.0",
+  "marcas": [
+    "HP",
+    "Brother",
+    "Epson",
+    "Samsung",
+    "Zebra",
+    "Ricoh",
+    "Lexmark",
+    "Kyocera"
+  ],
+  "version": "1.2.0",
   "vinculacion": {
     "metodo": "solo_ip",
-    "campos_requeridos": ["ip"],
+    "campos_requeridos": [
+      "ip"
+    ],
     "instruccion": "Ingresa la IP local de tu impresora de red o térmica (usa el puerto estándar 9100)."
   },
   "capacidades": [
-    "imprimir_archivo",
-    "consultar_estado"
+    "imprimir_archivo"
   ]
 }

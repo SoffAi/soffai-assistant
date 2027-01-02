@@ -13,6 +13,8 @@ class Driver:
         if credenciales.get("token") and credenciales.get("key"):
             await ac.authenticate(credenciales["token"], credenciales["key"])
         await ac.refresh()
+        if not ac.online:
+            raise ConnectionError("El aire Midea no respondió")
         return ac
 
     async def vincular(self, datos: dict) -> dict:

@@ -1,11 +1,16 @@
 {
   "id": "sony-bravia",
   "nombre": "Sony Bravia Smart TV",
-  "marcas": ["Sony"],
-  "version": "1.1.0",
+  "marcas": [
+    "Sony"
+  ],
+  "version": "1.2.0",
   "vinculacion": {
     "metodo": "psk_o_pin",
-    "campos_requeridos": ["ip", "psk"],
+    "campos_requeridos": [
+      "ip",
+      "psk"
+    ],
     "instruccion": "En tu TV Sony ve a Configuración > Red > Configuración de red doméstica > Control IP > Clave previamente compartida (PSK) e ingrésala aquí."
   },
   "capacidades": [

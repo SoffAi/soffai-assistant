@@ -1,11 +1,20 @@
 {
   "id": "roku-tv",
   "nombre": "Roku TV / Roku Stick",
-  "marcas": ["AOC", "JVC", "Caixun", "TCL", "Onn", "Roku"],
-  "version": "1.1.0",
+  "marcas": [
+    "AOC",
+    "JVC",
+    "Caixun",
+    "TCL",
+    "Onn",
+    "Roku"
+  ],
+  "version": "1.2.0",
   "vinculacion": {
     "metodo": "solo_ip",
-    "campos_requeridos": ["ip"],
+    "campos_requeridos": [
+      "ip"
+    ],
     "instruccion": "Asegúrate de tener activado 'Control por aplicaciones móviles' en Configuración > Sistema > Configuración avanzada del sistema en tu Roku TV."
   },
   "capacidades": [

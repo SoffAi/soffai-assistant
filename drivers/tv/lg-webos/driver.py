@@ -40,7 +40,13 @@ class Driver:
 
             cmd = self.commands["acciones"][accion]
             if cmd["tipo"] == "uri":
-                await client.request(cmd["destino"], cmd.get("payload"))
+                destino = cmd["destino"].removeprefix("ssap://")  # la librería ya lo antepone
+                if destino == "audio/setMute":  # alterna, como el control remoto
+                    await client.set_mute(not client.tv_state.muted)
+                elif destino == "system/turnOff":  # al apagarse no siempre contesta
+                    await client.command("request", destino)
+                else:
+                    await client.request(destino, cmd.get("payload"))
             elif cmd["tipo"] == "boton":
                 await client.button(cmd["tecla"])
         finally:

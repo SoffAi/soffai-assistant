@@ -12,7 +12,7 @@
     "ventilador_bajo": { "propiedad": "fan_speed", "valor": 1 },
     "ventilador_medio": { "propiedad": "fan_speed", "valor": 3 },
     "ventilador_alto": { "propiedad": "fan_speed", "valor": 5 },
-    "oscilar_encender": { "propiedad": "swing_vertical", "valor": 1 },
-    "oscilar_apagar": { "propiedad": "swing_vertical", "valor": 0 }
+    "oscilar_encender": { "propiedad": "vertical_swing", "valor": 1 },
+    "oscilar_apagar": { "propiedad": "vertical_swing", "valor": 0 }
   }
 }

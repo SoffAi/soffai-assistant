@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "drivers": [
     {
       "id": "samsung-tizen",
@@ -19,7 +19,7 @@
       "categoria": "tv",
       "nombre": "LG Smart TV (webOS)",
       "ruta": "drivers/tv/lg-webos",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "marcas": [
         "LG"
       ]
@@ -39,7 +39,7 @@
         "JVC"
       ],
       "ruta": "drivers/tv/android-google-tv",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "detectar": [
         "Android TV Remote"
       ]
@@ -49,7 +49,7 @@
       "categoria": "tv",
       "nombre": "Sony Bravia Smart TV",
       "ruta": "drivers/tv/sony-bravia",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "marcas": [
         "Sony"
       ]
@@ -67,7 +67,7 @@
         "Roku"
       ],
       "ruta": "drivers/tv/roku-tv",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "detectar": [
         "Roku ECP"
       ]
@@ -77,7 +77,7 @@
       "categoria": "tv",
       "nombre": "Hisense / Toshiba Smart TV (VIDAA OS)",
       "ruta": "drivers/tv/hisense-vidaa",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "marcas": [
         "Hisense",
         "Toshiba",
@@ -90,7 +90,7 @@
       "categoria": "tv",
       "nombre": "Philips Smart TV (Saphi / Titan OS)",
       "ruta": "drivers/tv/philips-jointspace",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "marcas": [
         "Philips"
       ]
@@ -110,7 +110,7 @@
         "Wurden"
       ],
       "ruta": "drivers/clima/midea-ac",
-      "version": "1.0.0"
+      "version": "1.2.0"
     },
     {
       "id": "gree-ac",
@@ -124,10 +124,7 @@
         "Daitsu"
       ],
       "ruta": "drivers/clima/gree-ac",
-      "version": "1.0.0",
-      "detectar": [
-        "Gree"
-      ]
+      "version": "1.2.0"
     },
     {
       "id": "tuya-ac",
@@ -139,7 +136,7 @@
         "Genérico Wi-Fi"
       ],
       "ruta": "drivers/clima/tuya-ac",
-      "version": "1.0.0",
+      "version": "1.2.0",
       "detectar": [
         "Tuya"
       ]
@@ -152,7 +149,7 @@
         "Samsung"
       ],
       "ruta": "drivers/clima/smartthings-ac",
-      "version": "1.0.0"
+      "version": "1.2.0"
     },
     {
       "id": "lg-thinq-ac",
@@ -162,7 +159,7 @@
         "LG"
       ],
       "ruta": "drivers/clima/lg-thinq-ac",
-      "version": "1.0.0"
+      "version": "1.2.0"
     },
     {
       "id": "lg-thinq-washer",
@@ -172,7 +169,7 @@
         "LG"
       ],
       "ruta": "drivers/lavado/lg-thinq-washer",
-      "version": "1.0.0"
+      "version": "1.2.0"
     },
     {
       "id": "tuya-washer",
@@ -187,7 +184,7 @@
         "Genérico Wi-Fi"
       ],
       "ruta": "drivers/lavado/tuya-washer",
-      "version": "1.0.0",
+      "version": "1.2.0",
       "detectar": [
         "Tuya"
       ]
@@ -204,7 +201,7 @@
         "Gaggenau"
       ],
       "ruta": "drivers/lavado/homeconnect-washer",
-      "version": "1.0.0"
+      "version": "1.2.0"
     },
     {
       "id": "smartthings-washer",
@@ -214,67 +211,52 @@
         "Samsung"
       ],
       "ruta": "drivers/lavado/smartthings-washer",
-      "version": "1.0.0"
-    },
-    {
-      "id": "hon-washer",
-      "categoria": "lavado",
-      "nombre": "Lavadora Haier / Candy / Hoover (hOn)",
-      "marcas": [
-        "Haier",
-        "Candy",
-        "Hoover"
-      ],
-      "ruta": "drivers/lavado/hon-washer",
-      "version": "1.0.0"
-    },
-    {
-      "id": "whirlpool-washer",
-      "categoria": "lavado",
-      "nombre": "Lavadora Whirlpool / Maytag / KitchenAid",
-      "marcas": [
-        "Whirlpool",
-        "Maytag",
-        "KitchenAid"
-      ],
-      "ruta": "drivers/lavado/whirlpool-washer",
-      "version": "1.0.0"
-    },
-    {
-      "id": "mobile-health-bridge",
-      "categoria": "wearables",
-      "nombre": "Relojes Inteligentes (Apple Health / Health Connect)",
-      "marcas": ["Apple Watch", "Samsung Galaxy Watch", "Xiaomi", "Amazfit", "Huawei", "Garmin", "Polar", "Pixel Watch"],
-      "ruta": "drivers/wearables/mobile-health-bridge"
-    },
-    {
-      "id": "fitbit-cloud",
-      "categoria": "wearables",
-      "nombre": "Fitbit / Google Pixel Watch (Cloud API)",
-      "marcas": ["Fitbit", "Google Pixel Watch"],
-      "ruta": "drivers/wearables/fitbit-cloud"
+      "version": "1.2.0"
     },
     {
       "id": "ipp-printer",
       "categoria": "impresoras",
       "nombre": "Impresora Wi-Fi / Red Universal (IPP / AirPrint)",
-      "marcas": ["HP", "Epson", "Brother", "Canon", "Samsung", "Xerox", "Lexmark", "Ricoh", "Kyocera"],
-      "ruta": "drivers/impresoras/ipp-printer"
+      "marcas": [
+        "HP",
+        "Epson",
+        "Brother",
+        "Canon",
+        "Samsung",
+        "Xerox",
+        "Lexmark",
+        "Ricoh",
+        "Kyocera"
+      ],
+      "ruta": "drivers/impresoras/ipp-printer",
+      "version": "1.2.0"
     },
     {
       "id": "raw-socket-printer",
       "categoria": "impresoras",
       "nombre": "Impresora de Red Clásica / Térmica (Puerto 9100)",
-      "marcas": ["HP", "Brother", "Epson", "Samsung", "Zebra", "Ricoh", "Lexmark", "Kyocera"],
-      "ruta": "drivers/impresoras/raw-socket-printer"
+      "marcas": [
+        "HP",
+        "Brother",
+        "Epson",
+        "Samsung",
+        "Zebra",
+        "Ricoh",
+        "Lexmark",
+        "Kyocera"
+      ],
+      "ruta": "drivers/impresoras/raw-socket-printer",
+      "version": "1.2.0"
     },
     {
       "id": "brother-ql-printer",
       "categoria": "impresoras",
       "nombre": "Impresora de Etiquetas Brother QL (Wi-Fi)",
-      "marcas": ["Brother"],
-      "ruta": "drivers/impresoras/brother-ql-printer"
+      "marcas": [
+        "Brother"
+      ],
+      "ruta": "drivers/impresoras/brother-ql-printer",
+      "version": "1.2.0"
     }
-
   ]
 }

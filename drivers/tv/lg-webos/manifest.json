@@ -1,12 +1,17 @@
 {
   "id": "lg-webos",
   "nombre": "LG Smart TV (webOS)",
-  "marcas": ["LG"],
-  "version": "1.1.0",
+  "marcas": [
+    "LG"
+  ],
+  "version": "1.2.0",
   "vinculacion": {
     "metodo": "confirmar_en_pantalla",
-    "campos_requeridos": ["ip", "mac"],
-    "instruccion": "Enciende tu TV LG y acepta la solicitud de conexión que aparecerá en pantalla."
+    "campos_requeridos": [
+      "ip",
+      "mac"
+    ],
+    "instruccion": "Enciende tu TV LG, pulsa Continuar y acepta el aviso en pantalla antes de 10 segundos."
   },
   "capacidades": [
     "encender",

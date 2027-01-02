@@ -1,11 +1,19 @@
 {
   "id": "tuya-ac",
   "nombre": "Aire Acondicionado Tuya / Smart Life",
-  "marcas": ["Tuya", "Smart Life", "Genérico Wi-Fi"],
-  "version": "1.0.0",
+  "marcas": [
+    "Tuya",
+    "Smart Life",
+    "Genérico Wi-Fi"
+  ],
+  "version": "1.2.0",
   "vinculacion": {
     "metodo": "credenciales_locales",
-    "campos_requeridos": ["ip", "device_id", "local_key"],
+    "campos_requeridos": [
+      "ip",
+      "device_id",
+      "local_key"
+    ],
     "instruccion": "Ingresa la IP local, el Device ID y la Local Key extraída de tu cuenta Tuya o Smart Life."
   },
   "capacidades": [

@@ -21,7 +21,7 @@ class Driver:
     async def ejecutar(self, credenciales: dict, accion: str, valor=None):
         base_url = f"http://{credenciales['ip']}:8060/keypress"
 
-        async with aiohttp.ClientSession() as session:
+        async with aiohttp.ClientSession(raise_for_status=True) as session:
             if accion == "canal" and valor is not None:
                 digitos = self.commands["digitos"]
                 for caracter in str(valor):

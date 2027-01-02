@@ -1,12 +1,16 @@
 {
   "id": "lg-thinq-ac",
   "nombre": "Aire Acondicionado LG (ThinQ / Dual Inverter)",
-  "marcas": ["LG"],
-  "version": "1.0.0",
+  "marcas": [
+    "LG"
+  ],
+  "version": "1.2.0",
   "vinculacion": {
-    "metodo": "oauth_o_token",
-    "campos_requeridos": ["device_id", "access_token"],
-    "instruccion": "Vincula tu aire acondicionado en la app LG ThinQ e ingresa su Device ID y Access Token."
+    "metodo": "token_personal",
+    "campos_requeridos": [
+      "access_token"
+    ],
+    "instruccion": "Entra a https://connect-pat.lgthinq.com con tu cuenta ThinQ, crea un token personal (PAT) con permisos para ver, controlar y consultar estado, y pégalo."
   },
   "capacidades": [
     "encender",

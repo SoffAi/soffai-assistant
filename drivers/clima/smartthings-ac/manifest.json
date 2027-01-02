@@ -1,12 +1,18 @@
 {
   "id": "smartthings-ac",
   "nombre": "Aire Acondicionado Samsung (SmartThings / WindFree)",
-  "marcas": ["Samsung"],
-  "version": "1.0.0",
+  "marcas": [
+    "Samsung"
+  ],
+  "version": "1.2.0",
   "vinculacion": {
-    "metodo": "oauth_o_token",
-    "campos_requeridos": ["device_id", "token"],
-    "instruccion": "Vincula tu aire en la app SmartThings e ingresa el Device ID y tu Personal Access Token."
+    "metodo": "oauth",
+    "campos_requeridos": [
+      "client_id",
+      "client_secret",
+      "refresh_token"
+    ],
+    "instruccion": "Ejecuta herramientas/token_smartthings.py para obtener client_id, client_secret y refresh_token (ver herramientas/README.md)."
   },
   "capacidades": [
     "encender",

@@ -1,24 +1,22 @@
 {
   "id": "lg-thinq-washer",
   "nombre": "Lavadora / Lavasecarropas LG (ThinQ)",
-  "marcas": ["LG"],
-  "version": "1.0.0",
+  "marcas": [
+    "LG"
+  ],
+  "version": "1.2.0",
   "vinculacion": {
-    "metodo": "oauth_o_token",
-    "campos_requeridos": ["device_id", "access_token"],
-    "instruccion": "Vincula tu lavadora en la app LG ThinQ, activa el Inicio Remoto en el panel físico e ingresa su Device ID y Access Token."
+    "metodo": "token_personal",
+    "campos_requeridos": [
+      "access_token"
+    ],
+    "instruccion": "Entra a https://connect-pat.lgthinq.com con tu cuenta ThinQ, crea un token personal (PAT) con permisos para ver, controlar y consultar estado, y pégalo. Activa Inicio Remoto en la lavadora."
   },
   "capacidades": [
     "encender",
     "apagar",
     "iniciar",
-    "pausar",
     "detener",
-    "ciclo_algodon",
-    "ciclo_sintetico",
-    "ciclo_rapido",
-    "ciclo_delicado",
-    "ciclo_centrifugado",
     "consultar_estado"
   ]
 }

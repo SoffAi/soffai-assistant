@@ -1,11 +1,22 @@
 {
   "id": "android-google-tv",
   "nombre": "Android TV / Google TV",
-  "marcas": ["TCL", "Onn", "Xiaomi", "Hisense", "Philips", "Caixun", "Chromecast", "JVC"],
-  "version": "1.1.0",
+  "marcas": [
+    "TCL",
+    "Onn",
+    "Xiaomi",
+    "Hisense",
+    "Philips",
+    "Caixun",
+    "Chromecast",
+    "JVC"
+  ],
+  "version": "1.2.0",
   "vinculacion": {
     "metodo": "pin_en_pantalla",
-    "campos_requeridos": ["ip"],
+    "campos_requeridos": [
+      "ip"
+    ],
     "instruccion": "Ingresa el código PIN que apareció en la pantalla de tu televisor."
   },
   "capacidades": [
@@ -33,4 +44,3 @@
     "retroceder"
   ]
 }
-

@@ -1,18 +1,61 @@
 {
-  "rango_temperatura": { "min": 16, "max": 30, "paso": 1 },
+  "rango_temperatura": {
+    "min": 16,
+    "max": 30,
+    "paso": 1
+  },
   "acciones": {
-    "encender": { "comando": "Set", "ctrlKey": "basicCtrl", "dataKey": "airState.operation", "dataValue": 1 },
-    "apagar": { "comando": "Set", "ctrlKey": "basicCtrl", "dataKey": "airState.operation", "dataValue": 0 },
-    "modo_frio": { "comando": "Set", "ctrlKey": "basicCtrl", "dataKey": "airState.opMode", "dataValue": 0 },
-    "modo_seco": { "comando": "Set", "ctrlKey": "basicCtrl", "dataKey": "airState.opMode", "dataValue": 1 },
-    "modo_ventilador": { "comando": "Set", "ctrlKey": "basicCtrl", "dataKey": "airState.opMode", "dataValue": 2 },
-    "modo_calor": { "comando": "Set", "ctrlKey": "basicCtrl", "dataKey": "airState.opMode", "dataValue": 4 },
-    "modo_auto": { "comando": "Set", "ctrlKey": "basicCtrl", "dataKey": "airState.opMode", "dataValue": 6 },
-    "ventilador_bajo": { "comando": "Set", "ctrlKey": "basicCtrl", "dataKey": "airState.windStrength", "dataValue": 2 },
-    "ventilador_medio": { "comando": "Set", "ctrlKey": "basicCtrl", "dataKey": "airState.windStrength", "dataValue": 4 },
-    "ventilador_alto": { "comando": "Set", "ctrlKey": "basicCtrl", "dataKey": "airState.windStrength", "dataValue": 6 },
-    "ventilador_auto": { "comando": "Set", "ctrlKey": "basicCtrl", "dataKey": "airState.windStrength", "dataValue": 8 },
-    "oscilar_encender": { "comando": "Set", "ctrlKey": "wDirCtrl", "dataKey": "airState.wDir.vStep", "dataValue": 100 },
-    "oscilar_apagar": { "comando": "Set", "ctrlKey": "wDirCtrl", "dataKey": "airState.wDir.vStep", "dataValue": 0 }
+    "encender": {
+      "metodo": "set_air_con_operation_mode",
+      "valor": "POWER_ON"
+    },
+    "apagar": {
+      "metodo": "set_air_con_operation_mode",
+      "valor": "POWER_OFF"
+    },
+    "modo_auto": {
+      "metodo": "set_current_job_mode",
+      "valor": "AUTO"
+    },
+    "modo_frio": {
+      "metodo": "set_current_job_mode",
+      "valor": "COOL"
+    },
+    "modo_calor": {
+      "metodo": "set_current_job_mode",
+      "valor": "HEAT"
+    },
+    "modo_seco": {
+      "metodo": "set_current_job_mode",
+      "valor": "AIR_DRY"
+    },
+    "modo_ventilador": {
+      "metodo": "set_current_job_mode",
+      "valor": "FAN"
+    },
+    "ventilador_auto": {
+      "metodo": "set_wind_strength",
+      "valor": "AUTO"
+    },
+    "ventilador_bajo": {
+      "metodo": "set_wind_strength",
+      "valor": "LOW"
+    },
+    "ventilador_medio": {
+      "metodo": "set_wind_strength",
+      "valor": "MID"
+    },
+    "ventilador_alto": {
+      "metodo": "set_wind_strength",
+      "valor": "HIGH"
+    },
+    "oscilar_encender": {
+      "metodo": "set_wind_rotate_up_down",
+      "valor": true
+    },
+    "oscilar_apagar": {
+      "metodo": "set_wind_rotate_up_down",
+      "valor": false
+    }
   }
 }
